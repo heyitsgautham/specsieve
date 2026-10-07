@@ -1,0 +1,22 @@
+{
+  "id": "IS 228",
+  "year": 0,
+  "revision": "Series, Parts 1 to 24",
+  "title": "Methods for Chemical Analysis of Steels",
+  "shortTitle": "Chemical analysis of steels",
+  "status": "current",
+  "committee": "",
+  "aspect": "Methods of tests",
+  "allied": "test-method",
+  "editions": [],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [],
+  "citedBy": [],
+  "scope": "Methods for chemical analysis of steels, finding the carbon, sulphur, phosphorus and other elements in a sample.",
+  "source": {
+    "label": "IS 1786 clause 2, and part listings such as IS 228 (Part 1):1987",
+    "url": "https://archive.org/details/gov.in.is.228.1.1987",
+    "checkedOn": "2026-10-08"
+  }
+}

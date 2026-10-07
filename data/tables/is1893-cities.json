@@ -1,0 +1,269 @@
+{
+  "table": "IS 1893 (Part 1):2016 Annex E",
+  "note": "The 2025 edition was withdrawn by gazette on 3 March 2026 and the 2016 edition reinstated.",
+  "rows": [
+    {
+      "city": "Chennai",
+      "names": [
+        "Chennai",
+        "Madras",
+        "चेन्नई",
+        "चेन्नै"
+      ],
+      "zone": "III",
+      "z": 0.16,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Mumbai",
+      "names": [
+        "Mumbai",
+        "Bombay",
+        "मुंबई",
+        "मुम्बई"
+      ],
+      "zone": "III",
+      "z": 0.16,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Delhi",
+      "names": [
+        "Delhi",
+        "New Delhi",
+        "दिल्ली",
+        "नई दिल्ली"
+      ],
+      "zone": "IV",
+      "z": 0.24,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Kolkata",
+      "names": [
+        "Kolkata",
+        "Calcutta",
+        "कोलकाता"
+      ],
+      "zone": "III",
+      "z": 0.16,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Bengaluru",
+      "names": [
+        "Bengaluru",
+        "Bangalore",
+        "बेंगलुरु",
+        "बेंगलूरु",
+        "बंगलौर"
+      ],
+      "zone": "II",
+      "z": 0.1,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "names": [
+        "Hyderabad",
+        "हैदराबाद"
+      ],
+      "zone": "II",
+      "z": 0.1,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Ahmedabad",
+      "names": [
+        "Ahmedabad",
+        "अहमदाबाद"
+      ],
+      "zone": "III",
+      "z": 0.16,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Pune",
+      "names": [
+        "Pune",
+        "पुणे"
+      ],
+      "zone": "III",
+      "z": 0.16,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Lucknow",
+      "names": [
+        "Lucknow",
+        "लखनऊ"
+      ],
+      "zone": "III",
+      "z": 0.16,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Patna",
+      "names": [
+        "Patna",
+        "पटना"
+      ],
+      "zone": "IV",
+      "z": 0.24,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Chandigarh",
+      "names": [
+        "Chandigarh",
+        "चंडीगढ़"
+      ],
+      "zone": "IV",
+      "z": 0.24,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Guwahati",
+      "names": [
+        "Guwahati",
+        "गुवाहाटी"
+      ],
+      "zone": "V",
+      "z": 0.36,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Srinagar",
+      "names": [
+        "Srinagar",
+        "श्रीनगर"
+      ],
+      "zone": "V",
+      "z": 0.36,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Shillong",
+      "names": [
+        "Shillong",
+        "शिलांग"
+      ],
+      "zone": "V",
+      "z": 0.36,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Bhuj",
+      "names": [
+        "Bhuj",
+        "भुज"
+      ],
+      "zone": "V",
+      "z": 0.36,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Coimbatore",
+      "names": [
+        "Coimbatore",
+        "कोयंबटूर"
+      ],
+      "zone": "III",
+      "z": 0.16,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Madurai",
+      "names": [
+        "Madurai",
+        "मदुरै"
+      ],
+      "zone": "II",
+      "z": 0.1,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "names": [
+        "Thiruvananthapuram",
+        "Trivandrum",
+        "तिरुवनंतपुरम"
+      ],
+      "zone": "III",
+      "z": 0.16,
+      "source": {
+        "label": "IS 1893 (Part 1):2016, Annex E, zone factors for some important towns",
+        "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ]
+}

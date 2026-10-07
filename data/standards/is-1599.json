@@ -1,0 +1,27 @@
+{
+  "id": "IS 1599",
+  "year": 2023,
+  "revision": "",
+  "title": "Metallic Materials - Bend Test",
+  "shortTitle": "Bend test",
+  "status": "current",
+  "committee": "",
+  "aspect": "Methods of tests",
+  "allied": "test-method",
+  "editions": [
+    1985,
+    2012,
+    2019,
+    2023
+  ],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [],
+  "citedBy": [],
+  "scope": "Bend test for metallic materials, bending a test piece round a mandrel to check that it deforms without cracking.",
+  "source": {
+    "label": "IS 1599:2023, published 10 October 2023, supersedes IS 1599:2012",
+    "url": "https://shop.standards.ie/en-ie/standards/is-1599-2023-191062_saig_bis_bis_3327995",
+    "checkedOn": "2026-10-08"
+  }
+}

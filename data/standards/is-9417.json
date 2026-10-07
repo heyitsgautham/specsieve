@@ -1,0 +1,30 @@
+{
+  "id": "IS 9417",
+  "year": 2018,
+  "revision": "Second Revision",
+  "title": "Welding of High Strength Steel Bars for Reinforced Concrete Construction - Recommendations",
+  "shortTitle": "Welding of high strength bars",
+  "status": "current",
+  "committee": "CED 54",
+  "aspect": "Code of Practice",
+  "allied": "installation",
+  "editions": [
+    1989,
+    2018
+  ],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [
+    {
+      "id": "IS 1786",
+      "year": null
+    }
+  ],
+  "citedBy": [],
+  "scope": "Recommendations for welding high strength steel reinforcing bars, such as lap and butt welds, in reinforced concrete construction.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 9417:2018",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MTY3ODQ=",
+    "checkedOn": "2026-10-08"
+  }
+}

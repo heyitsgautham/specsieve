@@ -1,0 +1,24 @@
+{
+  "id": "IS 2770 (Part 1)",
+  "year": 1967,
+  "revision": "Reaffirmed",
+  "title": "Methods of Testing Bond in Reinforced Concrete - Part 1 Pull-out Test",
+  "shortTitle": "Bond in concrete, pull-out test",
+  "status": "current",
+  "committee": "",
+  "aspect": "Methods of tests",
+  "allied": "test-method",
+  "editions": [
+    1967
+  ],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [],
+  "citedBy": [],
+  "scope": "Pull-out test that measures the bond strength between a reinforcing bar and the concrete around it.",
+  "source": {
+    "label": "IS 2770 (Part 1):1967",
+    "url": "https://law.resource.org/pub/in/bis/S03/is.2770.1.1967.pdf",
+    "checkedOn": "2026-10-08"
+  }
+}

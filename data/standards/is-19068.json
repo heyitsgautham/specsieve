@@ -1,0 +1,24 @@
+{
+  "id": "IS 19068",
+  "year": 2025,
+  "revision": "Original",
+  "title": "Continuous Hot-Dip Galvanized Steel Bars for Concrete Reinforcement - Specification",
+  "shortTitle": "Hot-dip galvanized reinforcing bars",
+  "product": "galvanized bars",
+  "status": "current",
+  "committee": "CED 54",
+  "aspect": "Product Specification",
+  "editions": [
+    2025
+  ],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [],
+  "citedBy": [],
+  "scope": "Reinforcing steel bars with a continuous hot-dip galvanized zinc coating, for corrosion protection in concrete.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 19068:2025",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MzM1OTc=",
+    "checkedOn": "2026-10-08"
+  }
+}

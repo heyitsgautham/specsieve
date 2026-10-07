@@ -1,0 +1,24 @@
+{
+  "id": "IS 383",
+  "year": 2016,
+  "revision": "Third Revision",
+  "title": "Coarse and Fine Aggregate for Concrete - Specification",
+  "shortTitle": "Aggregate for concrete",
+  "product": "concrete aggregate",
+  "status": "current",
+  "committee": "CED 02",
+  "aspect": "Product Specification",
+  "editions": [
+    2016
+  ],
+  "amendmentCount": 2,
+  "amendments": [],
+  "cites": [],
+  "citedBy": [],
+  "scope": "Coarse and fine aggregate, crushed stone, gravel and sand, for use in concrete.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 383:2016",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MTA0MjU=",
+    "checkedOn": "2026-10-08"
+  }
+}

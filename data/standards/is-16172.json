@@ -1,0 +1,25 @@
+{
+  "id": "IS 16172",
+  "year": 2023,
+  "revision": "First Revision",
+  "title": "Reinforcement Couplers for Mechanical Splices of Steel Bars in Concrete - Specification",
+  "shortTitle": "Reinforcement couplers",
+  "product": "reinforcement couplers",
+  "status": "current",
+  "committee": "CED 54",
+  "aspect": "Product Specification",
+  "editions": [
+    2014,
+    2023
+  ],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [],
+  "citedBy": [],
+  "scope": "Mechanical couplers that splice two reinforcing steel bars end to end in concrete.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 16172:2023",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/Mjk5MzQ=",
+    "checkedOn": "2026-10-08"
+  }
+}

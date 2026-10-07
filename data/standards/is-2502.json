@@ -1,0 +1,29 @@
+{
+  "id": "IS 2502",
+  "year": 1963,
+  "revision": "Original",
+  "title": "Code of Practice for Bending and Fixing of Bars for Concrete Reinforcement",
+  "shortTitle": "Bending and fixing of bars",
+  "status": "current",
+  "committee": "CED 02",
+  "aspect": "Code of Practice",
+  "allied": "installation",
+  "editions": [
+    1963
+  ],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [
+    {
+      "id": "IS 1786",
+      "year": null
+    }
+  ],
+  "citedBy": [],
+  "scope": "Bending and fixing reinforcement bars at site, with bending schedules, tolerances, cover and binding of bars.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 2502:1963",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/OTAxMQ==",
+    "checkedOn": "2026-10-08"
+  }
+}

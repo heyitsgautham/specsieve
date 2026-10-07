@@ -1,0 +1,175 @@
+{
+  "table": "IS 1786:2008 Table 3, Mechanical Properties of High Strength Deformed Bars and Wires, as substituted by Amendment No. 3 (March 2017)",
+  "typedFrom": "zIS1786Amd.3:2017.pdf, page 2, read from the rendered page image",
+  "notes": [
+    "TS/YS ratio refers to ratio of tensile strength to the actual yield strength or 0.2 percent proof stress of the test piece (footnote 1).",
+    "Total elongation at maximum force: Test, wherever specified by the purchaser (footnote 2)."
+  ],
+  "rows": [
+    {
+      "grade": "Fe 415",
+      "proofStressMin": 415.0,
+      "proofStressMax": null,
+      "tsYsMin": 1.1,
+      "tsMin": 485,
+      "elongationMin": 14.5,
+      "agtMin": null,
+      "agtOnlyIfPurchaserAsks": false,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 415D",
+      "proofStressMin": 415.0,
+      "proofStressMax": null,
+      "tsYsMin": 1.12,
+      "tsMin": 500,
+      "elongationMin": 18.0,
+      "agtMin": 5,
+      "agtOnlyIfPurchaserAsks": true,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 415S",
+      "proofStressMin": 415.0,
+      "proofStressMax": 540.0,
+      "tsYsMin": 1.25,
+      "tsMin": null,
+      "elongationMin": 18.0,
+      "agtMin": 8,
+      "agtOnlyIfPurchaserAsks": true,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 500",
+      "proofStressMin": 500.0,
+      "proofStressMax": null,
+      "tsYsMin": 1.08,
+      "tsMin": 545,
+      "elongationMin": 12.0,
+      "agtMin": null,
+      "agtOnlyIfPurchaserAsks": false,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 500D",
+      "proofStressMin": 500.0,
+      "proofStressMax": null,
+      "tsYsMin": 1.1,
+      "tsMin": 565,
+      "elongationMin": 16.0,
+      "agtMin": 5,
+      "agtOnlyIfPurchaserAsks": true,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 500S",
+      "proofStressMin": 500.0,
+      "proofStressMax": 650.0,
+      "tsYsMin": 1.25,
+      "tsMin": null,
+      "elongationMin": 16.0,
+      "agtMin": 8,
+      "agtOnlyIfPurchaserAsks": true,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 550",
+      "proofStressMin": 550.0,
+      "proofStressMax": null,
+      "tsYsMin": 1.06,
+      "tsMin": 585,
+      "elongationMin": 10.0,
+      "agtMin": null,
+      "agtOnlyIfPurchaserAsks": false,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 550D",
+      "proofStressMin": 550.0,
+      "proofStressMax": null,
+      "tsYsMin": 1.08,
+      "tsMin": 600,
+      "elongationMin": 14.5,
+      "agtMin": 5,
+      "agtOnlyIfPurchaserAsks": true,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 600",
+      "proofStressMin": 600.0,
+      "proofStressMax": null,
+      "tsYsMin": 1.06,
+      "tsMin": 660,
+      "elongationMin": 10.0,
+      "agtMin": null,
+      "agtOnlyIfPurchaserAsks": false,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 650",
+      "proofStressMin": 650.0,
+      "proofStressMax": null,
+      "tsYsMin": 1.06,
+      "tsMin": 700,
+      "elongationMin": 10.0,
+      "agtMin": null,
+      "agtOnlyIfPurchaserAsks": false,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "grade": "Fe 700",
+      "proofStressMin": 700.0,
+      "proofStressMax": null,
+      "tsYsMin": 1.06,
+      "tsMin": 770,
+      "elongationMin": 10.0,
+      "agtMin": null,
+      "agtOnlyIfPurchaserAsks": false,
+      "source": {
+        "label": "IS 1786:2008 Amd 3 (March 2017), Table 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ]
+}

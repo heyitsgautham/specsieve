@@ -1,0 +1,59 @@
+{
+  "id": "IS 13920",
+  "year": 2016,
+  "revision": "First Revision",
+  "title": "Ductile Design and Detailing of Reinforced Concrete Structures Subjected to Seismic Forces - Code of Practice",
+  "shortTitle": "Ductile detailing for seismic forces",
+  "status": "current",
+  "committee": "CED 39",
+  "aspect": "Code of Practice",
+  "allied": "use-code",
+  "editions": [
+    1993,
+    2016
+  ],
+  "amendmentCount": 2,
+  "amendments": [
+    {
+      "no": 1,
+      "issued": "2017-09",
+      "summary": "Corrections to the 2016 text.",
+      "source": {
+        "label": "IS 13920:2016 Amd 1",
+        "url": "https://archive.org/details/gov.in.is.13920.2016",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "no": 2,
+      "issued": "2020-11",
+      "summary": "Substitutes clause 5.3.1, so steel needs elongation of at least 14.5 percent, a TS/YS ratio from 1.15 to 1.25, and grade 415, 500 or 550 only. Deletes clause 5.3.3.",
+      "source": {
+        "label": "IS 13920:2016 Amd 2",
+        "url": "https://archive.org/details/gov.in.is.13920.2016",
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "cites": [
+    {
+      "id": "IS 456",
+      "year": 2000
+    },
+    {
+      "id": "IS 1343",
+      "year": 2012
+    },
+    {
+      "id": "IS 1786",
+      "year": 2008
+    }
+  ],
+  "citedBy": [],
+  "scope": "Ductile design and detailing of reinforced concrete buildings that resist earthquake forces, including the steel reinforcement grades, elongation and strength ratio required in beams, columns, joints and structural walls in seismic zones III, IV and V.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 13920:2016",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/NTcyNA==",
+    "checkedOn": "2026-10-08"
+  }
+}

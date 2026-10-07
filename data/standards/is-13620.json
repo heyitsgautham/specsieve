@@ -1,0 +1,29 @@
+{
+  "id": "IS 13620",
+  "year": 1993,
+  "revision": "Original",
+  "title": "Fusion Bonded Epoxy Coated Reinforcing Bars - Specification",
+  "shortTitle": "Epoxy coated reinforcing bars",
+  "product": "epoxy coated bars",
+  "status": "current",
+  "committee": "CED 54",
+  "aspect": "Product Specification",
+  "editions": [
+    1993
+  ],
+  "amendmentCount": 1,
+  "amendments": [],
+  "cites": [
+    {
+      "id": "IS 1786",
+      "year": null
+    }
+  ],
+  "citedBy": [],
+  "scope": "Reinforcing steel bars with a fusion bonded epoxy coating, for concrete exposed to corrosion.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 13620:1993",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/NTI5MA==",
+    "checkedOn": "2026-10-08"
+  }
+}

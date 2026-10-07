@@ -1,0 +1,29 @@
+{
+  "id": "IS 456",
+  "year": 2000,
+  "revision": "Fourth Revision",
+  "title": "Plain and Reinforced Concrete - Code of Practice",
+  "shortTitle": "Plain and reinforced concrete",
+  "status": "current",
+  "committee": "CED 02",
+  "aspect": "Code of Practice",
+  "allied": "use-code",
+  "editions": [
+    2000
+  ],
+  "amendmentCount": 6,
+  "amendments": [],
+  "cites": [
+    {
+      "id": "IS 1786",
+      "year": null
+    }
+  ],
+  "citedBy": [],
+  "scope": "Design and construction of plain and reinforced concrete structures, covering concrete mixes, durability, cover to reinforcement, and limit state design of beams, slabs and columns.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 456:2000",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MTEyNDk=",
+    "checkedOn": "2026-10-08"
+  }
+}

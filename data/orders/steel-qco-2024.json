@@ -1,0 +1,22 @@
+{
+  "name": "Steel and Steel Products (Quality Control) Order, 2024",
+  "soNumber": "S.O. 3716(E)",
+  "dated": "2024-08-29",
+  "scheme": "Scheme-I of Schedule-II, BIS (Conformity Assessment) Regulations, 2018",
+  "serial": 11,
+  "standard": "IS 1786",
+  "minSizeMm": 8,
+  "licenceCheck": "BIS Care app, licence scope lists the grades covered",
+  "mark": "Standard Mark",
+  "deferrals": "S.O. 5134(E) of 20 November 2025 and S.O. 3300(E) of 20 June 2026 defer other serials, not serial 11",
+  "source": {
+    "label": "Ministry of Steel, S.O. 3716(E), 29 August 2024, serial 11",
+    "url": "https://steel.gov.in/sites/default/files/QCO%202024_notification_Eng.pdf",
+    "checkedOn": "2026-10-08"
+  },
+  "licenceSource": {
+    "label": "BIS Care app shows a licence's validity and the varieties in its scope",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/bis-care-app/",
+    "checkedOn": "2026-10-08"
+  }
+}

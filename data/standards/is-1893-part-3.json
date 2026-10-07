@@ -1,0 +1,28 @@
+{
+  "id": "IS 1893 (Part 3)",
+  "year": 2014,
+  "revision": "Original",
+  "title": "Criteria for Earthquake Resistant Design of Structures - Part 3 Bridges and Retaining Walls",
+  "shortTitle": "Earthquake resistant design, bridges",
+  "status": "current",
+  "committee": "CED 39",
+  "aspect": "Code of Practice",
+  "editions": [
+    2014
+  ],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [
+    {
+      "id": "IS 1786",
+      "year": null
+    }
+  ],
+  "citedBy": [],
+  "scope": "Earthquake resistant design of bridges and retaining walls.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 1893 (Part 3):2014",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MjE4NDE=",
+    "checkedOn": "2026-10-08"
+  }
+}

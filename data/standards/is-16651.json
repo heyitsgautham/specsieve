@@ -1,0 +1,29 @@
+{
+  "id": "IS 16651",
+  "year": 2017,
+  "revision": "Original",
+  "title": "High Strength Deformed Stainless Steel Bars and Wires for Concrete Reinforcement - Specification",
+  "shortTitle": "Stainless steel reinforcing bars",
+  "product": "stainless steel bars",
+  "status": "current",
+  "committee": "CED 54",
+  "aspect": "Product Specification",
+  "editions": [
+    2017
+  ],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [
+    {
+      "id": "IS 1786",
+      "year": null
+    }
+  ],
+  "citedBy": [],
+  "scope": "High strength deformed stainless steel bars and wires for reinforcing concrete where corrosion resistance is needed.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 16651:2017",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MjI2MTA=",
+    "checkedOn": "2026-10-08"
+  }
+}

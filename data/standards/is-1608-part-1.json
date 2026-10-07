@@ -1,0 +1,25 @@
+{
+  "id": "IS 1608 (Part 1)",
+  "year": 2022,
+  "revision": "Fifth Revision",
+  "title": "Metallic Materials - Tensile Testing - Part 1 Method of Test at Room Temperature",
+  "shortTitle": "Tensile testing at room temperature",
+  "status": "current",
+  "committee": "MTD 03",
+  "aspect": "Methods of tests",
+  "allied": "test-method",
+  "editions": [
+    2018,
+    2022
+  ],
+  "amendmentCount": 0,
+  "amendments": [],
+  "cites": [],
+  "citedBy": [],
+  "scope": "Tensile test of metallic materials at room temperature, measuring yield strength, proof stress, tensile strength and elongation of a steel test piece.",
+  "source": {
+    "label": "IS 1608 (Part 1):2022, identical to ISO 6892-1:2019, supersedes the 2018 edition",
+    "url": "https://www.intertekinform.com/en-us/standards/is-1608-part-1-2022-1169318_saig_bis_bis_3123546/",
+    "checkedOn": "2026-10-08"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "IS 1893 (Part 1)",
+  "year": 2016,
+  "revision": "Sixth Revision",
+  "title": "Criteria for Earthquake Resistant Design of Structures - Part 1 General Provisions and Buildings",
+  "shortTitle": "Earthquake resistant design, buildings",
+  "status": "current",
+  "committee": "CED 39",
+  "aspect": "Code of Practice",
+  "editions": [
+    2002,
+    2016
+  ],
+  "amendmentCount": 2,
+  "amendments": [],
+  "cites": [],
+  "citedBy": [],
+  "scope": "Earthquake resistant design of buildings, the seismic zone map of India with zone factors for towns, and the design seismic force on a structure.",
+  "source": {
+    "label": "IS 1893 (Part 1):2016 and its amendments; the 2025 edition was withdrawn on 3 March 2026",
+    "url": "https://archive.org/details/gov.in.is.1893.1.2016",
+    "checkedOn": "2026-10-08"
+  }
+}

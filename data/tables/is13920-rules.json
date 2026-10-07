@@ -1,0 +1,63 @@
+{
+  "standard": "IS 13920:2016",
+  "scope": {
+    "clause": "IS 13920:2016 cl 1.1.1",
+    "text": "Provisions of this standard shall be adopted in all lateral load resisting systems of RC structures located in Seismic Zone III, IV or V. The standard is optional in Seismic Zone II.",
+    "mandatoryZones": ["III", "IV", "V"],
+    "optionalZones": ["II"],
+    "steelScope": "IS 13920:2016 cl 5.3, steel reinforcement resisting earthquake-induced forces in RC frame members and in boundary elements of RC structural walls",
+    "source": { "label": "IS 13920:2016, cl 1.1.1 and cl 5.3", "url": "https://archive.org/details/gov.in.is.13920.2016", "checkedOn": "2026-10-08" }
+  },
+  "rules": [
+    {
+      "id": "elongation-min",
+      "clause": "IS 13920 cl 5.3.1(a), Amd 2",
+      "zones": ["III", "IV", "V"],
+      "kind": "min",
+      "value": 14.5,
+      "label": "Elongation at least 14.5 %",
+      "text": "Elongation shall be at least 14.5 percent",
+      "source": { "label": "IS 13920:2016 Amd 2 (November 2020), cl 5.3.1(a)", "url": "https://archive.org/details/gov.in.is.13920.2016", "checkedOn": "2026-10-08" }
+    },
+    {
+      "id": "ts-ys-max",
+      "clause": "IS 13920 cl 5.3.1(b), Amd 2",
+      "zones": ["III", "IV", "V"],
+      "kind": "max",
+      "value": 1.25,
+      "label": "TS/YS ratio at most 1.25",
+      "text": "Ratio of ultimate stress to 0.2 percent proof stress shall not exceed 1.25",
+      "source": { "label": "IS 13920:2016 Amd 2 (November 2020), cl 5.3.1(b)", "url": "https://archive.org/details/gov.in.is.13920.2016", "checkedOn": "2026-10-08" }
+    },
+    {
+      "id": "ts-ys-min",
+      "clause": "IS 13920 cl 5.3.1(c), Amd 2",
+      "zones": ["III", "IV", "V"],
+      "kind": "min",
+      "value": 1.15,
+      "label": "TS/YS ratio at least 1.15",
+      "text": "Ratio of ultimate stress to 0.2 percent proof stress shall be at least 1.15",
+      "source": { "label": "IS 13920:2016 Amd 2 (November 2020), cl 5.3.1(c)", "url": "https://archive.org/details/gov.in.is.13920.2016", "checkedOn": "2026-10-08" }
+    },
+    {
+      "id": "grade-list",
+      "clause": "IS 13920 cl 5.3.1(d), Amd 2",
+      "zones": ["III", "IV", "V"],
+      "kind": "one-of",
+      "value": [415, 500, 550],
+      "label": "Grades 415, 500 or 550 only",
+      "text": "Steel shall be only of strength grades with minimum 0.2 percent proof stress of 415 MPa, 500 MPa or 550 MPa, in addition to other requirements of IS 1786",
+      "source": { "label": "IS 13920:2016 Amd 2 (November 2020), cl 5.3.1(d)", "url": "https://archive.org/details/gov.in.is.13920.2016", "checkedOn": "2026-10-08" }
+    },
+    {
+      "id": "overstrength-cap",
+      "clause": "IS 13920 cl 5.3.2",
+      "zones": ["III", "IV", "V"],
+      "kind": "cap-over-characteristic",
+      "value": 0.2,
+      "label": "Actual proof stress at most 20 % over grade",
+      "text": "The actual 0.2 percent proof stress of steel bars based on tensile test must not exceed their characteristic 0.2 percent proof stress by more than 20 percent",
+      "source": { "label": "IS 13920:2016 cl 5.3.2, as Amd 2 (November 2020) worded it", "url": "https://archive.org/details/gov.in.is.13920.2016", "checkedOn": "2026-10-08" }
+    }
+  ]
+}

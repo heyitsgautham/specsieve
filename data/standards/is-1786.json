@@ -1,0 +1,161 @@
+{
+  "id": "IS 1786",
+  "year": 2008,
+  "revision": "Fourth Revision",
+  "title": "High Strength Deformed Steel Bars and Wires for Concrete Reinforcement - Specification",
+  "shortTitle": "High strength deformed bars and wires",
+  "product": "deformed steel bars",
+  "status": "current",
+  "committee": "CED 54",
+  "aspect": "Product Specification",
+  "editions": [
+    1961,
+    1966,
+    1979,
+    1985,
+    2008
+  ],
+  "amendmentCount": 4,
+  "amendments": [
+    {
+      "no": 1,
+      "issued": "2012-11",
+      "summary": "Adds grades Fe 415S and Fe 500S, and substitutes the chemical composition and Table 3.",
+      "source": {
+        "label": "IS 1786:2008 Amd 1",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "no": 2,
+      "issued": "2013-07",
+      "summary": "Corrects the TS/YS row of Table 3 to read at least 1.25 for the S grades.",
+      "source": {
+        "label": "IS 1786:2008 Amd 2",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "no": 3,
+      "issued": "2017-03",
+      "summary": "Adds grades Fe 650 and Fe 700, giving 11 grades, and substitutes clause 1.1, clause 4.2, Table 3 and Table 4.",
+      "source": {
+        "label": "IS 1786:2008 Amd 3",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "no": 4,
+      "issued": "2019-07",
+      "summary": "Updates the clause 2 references to IS 1599:2012, IS 1608 (Part 1):2018, IS 2062:2011, IS 2770 (Part 1):1967 and IS 9417:2018, deletes IS 11587, and rewrites clause 13.4 on BIS certification marking.",
+      "source": {
+        "label": "IS 1786:2008 Amd 4",
+        "url": "https://archive.org/details/gov.in.is.1786.2008",
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "cites": [
+    {
+      "id": "IS 228",
+      "year": null
+    },
+    {
+      "id": "IS 1387",
+      "year": 1993
+    },
+    {
+      "id": "IS 1599",
+      "year": 2012
+    },
+    {
+      "id": "IS 1608 (Part 1)",
+      "year": 2018
+    },
+    {
+      "id": "IS 2062",
+      "year": 2011
+    },
+    {
+      "id": "IS 2770 (Part 1)",
+      "year": 1967
+    },
+    {
+      "id": "IS 9417",
+      "year": 2018
+    }
+  ],
+  "citedBy": [
+    "IS 13920:2016",
+    "IS 3201:1988",
+    "IS 6073:2006",
+    "IS 1893 (Part 3):2014",
+    "IS 3935:1966",
+    "IS 4995 (Part 2):1974",
+    "IS 6494:1988",
+    "IS 6061 (Part 3):1981",
+    "IS 6061 (Part 4):1981",
+    "IS 10440:1983",
+    "IS 10386 (Part 11):2012",
+    "IS 7357:1974",
+    "IS 9527 (Part 6):1989",
+    "IS 4247 (Part 3):1998",
+    "IS 4247 (Part 2):1992",
+    "IS 5525:1969",
+    "IS 12303:1987",
+    "IS 5499:1969",
+    "IS 2502:1963",
+    "IS 6509:1985",
+    "SP 62:1997",
+    "IS 13517:1992",
+    "IS 13219:1992",
+    "IS 2911 (Part 1) (Sec 4):2010",
+    "IS 2911 (Part 1) (Sec 1):2010",
+    "IS 2911 (Part 1) (Sec 2):2010",
+    "IS 9556:1980",
+    "IS 2974 (Part 3):1992",
+    "IS 2911 (Part 1) (Sec 3):2010",
+    "IS 4091:1979",
+    "SP 7 (Group 1):2005",
+    "IS 13994:1994",
+    "IS 14201:1994",
+    "IS 14241:1995",
+    "IS 13620:1993",
+    "IS 12594:1988",
+    "IS 12592:2002",
+    "IS 1332:1986",
+    "IS 4996:1984",
+    "IS 6041:1985",
+    "IS 785:1998",
+    "IS 9375:1979",
+    "IS 9872:1981",
+    "IS 9893:1981",
+    "IS 456:2000",
+    "IS 16651:2017",
+    "IS 9417:2018",
+    "IS 784:2019",
+    "IS 17237:2019",
+    "IS 17164:2020",
+    "IS 11504:2020",
+    "IS 14344:1996",
+    "IS 458:2003",
+    "IS 2911 (Part 3):1980",
+    "IS 17673:2021",
+    "IS 1060 (Part 5) (Sec 2):2021",
+    "IS 2210:1988",
+    "IS 16172:2014",
+    "IS 6072:1971",
+    "IS 5820:1970",
+    "IS 6461 (Part 3):1972",
+    "IS 18205:2023"
+  ],
+  "scope": "High strength deformed steel bars and wires, the TMT rebar used to reinforce concrete, in grades Fe 415 to Fe 700 with D and S categories. Sets chemical composition, tensile strength, proof stress, elongation, bend tests and marking of the bars.",
+  "source": {
+    "label": "BIS Know Your Standards, IS 1786:2008",
+    "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/ODE5NQ==",
+    "checkedOn": "2026-10-08"
+  }
+}

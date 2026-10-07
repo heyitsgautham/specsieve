@@ -1,0 +1,13 @@
+{
+  "note": "Labels the engine matches the site text against. A building label with rcBuilding true brings in the ductile detailing code in zones III to V (IS 13920 cl 1.1.1). The frame type stays for a structural engineer to confirm.",
+  "labels": [
+    { "id": "school", "label": "school building", "rcBuilding": true },
+    { "id": "hospital", "label": "hospital building", "rcBuilding": true },
+    { "id": "housing", "label": "residential apartment block", "rcBuilding": true },
+    { "id": "office", "label": "government office building", "rcBuilding": true },
+    { "id": "bridge", "label": "road bridge over a river", "rcBuilding": false },
+    { "id": "warehouse", "label": "storage warehouse shed", "rcBuilding": false },
+    { "id": "tank", "label": "overhead water tank", "rcBuilding": false },
+    { "id": "road", "label": "road pavement", "rcBuilding": false }
+  ]
+}

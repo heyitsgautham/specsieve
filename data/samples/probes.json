@@ -1,0 +1,36 @@
+{
+  "note": "Other inputs the engine matches at build time, to show the ranking and the out-of-catalogue state. Written by us.",
+  "probes": [
+    {
+      "id": "office-chairs",
+      "text": "Office chairs with armrests and adjustable height, 50 numbers",
+      "lang": "en"
+    },
+    {
+      "id": "led-lights",
+      "text": "LED street light fittings, 90 W, for municipal roads",
+      "lang": "en"
+    },
+    {
+      "id": "rebar-plain-en",
+      "text": "Steel rods for RCC columns and beams, 12 mm and 16 mm",
+      "lang": "en"
+    },
+    {
+      "id": "rebar-hi",
+      "text": "कंक्रीट के लिए उच्च शक्ति वाली विकृत स्टील की छड़ें",
+      "lang": "hi"
+    },
+    {
+      "id": "rebar-hi-colloquial",
+      "text": "आरसीसी कॉलम के लिए टीएमटी सरिया",
+      "lang": "hi",
+      "knownLimit": "Colloquial and transliterated words such as सरिया and टीएमटी do not match yet."
+    },
+    {
+      "id": "sand",
+      "text": "River sand and 20 mm crushed stone for concrete",
+      "lang": "en"
+    }
+  ]
+}
