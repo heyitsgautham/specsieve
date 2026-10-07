@@ -1,0 +1,59 @@
+{
+  "product": "deformed steel bars",
+  "productPhrase": "TMT bars",
+  "cited": {
+    "id": "IS 1786",
+    "year": 1985
+  },
+  "gradePhrase": {
+    "text": "Fe 500 grade or higher",
+    "base": "Fe 500",
+    "orHigher": true
+  },
+  "sizeMm": [
+    8,
+    25
+  ],
+  "makePhrase": "of approved make",
+  "site": {
+    "city": "Chennai",
+    "zone": "III",
+    "z": 0.16,
+    "use": "school building",
+    "useId": "school",
+    "useScore": 0.793,
+    "cityMatchedOn": "चेन्नई"
+  },
+  "spans": [
+    {
+      "field": "product",
+      "start": 25,
+      "end": 33
+    },
+    {
+      "field": "grade",
+      "start": 35,
+      "end": 57
+    },
+    {
+      "field": "size",
+      "start": 59,
+      "end": 76
+    },
+    {
+      "field": "cited",
+      "start": 100,
+      "end": 104
+    },
+    {
+      "field": "make",
+      "start": 104,
+      "end": 122
+    },
+    {
+      "field": "insert-point",
+      "start": 123,
+      "end": 123
+    }
+  ]
+}

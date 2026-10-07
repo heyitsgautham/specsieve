@@ -1,0 +1,329 @@
+{
+  "sample": {
+    "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+    "inputId": "clause-4-2",
+    "input": "Reinforcement steel. TMT bars, Fe 500 grade or higher, 8 mm to 25 mm dia, of approved make.",
+    "hits": [
+      {
+        "id": "IS 1786",
+        "year": 2008,
+        "title": "High Strength Deformed Steel Bars and Wires for Concrete Reinforcement - Specification",
+        "role": "product",
+        "similarity": 0.72,
+        "via": "text",
+        "why": "Describes the product, deformed steel bars"
+      },
+      {
+        "id": "IS 13920",
+        "year": 2016,
+        "title": "Ductile Design and Detailing of Reinforced Concrete Structures Subjected to Seismic Forces - Code of Practice",
+        "role": "use-code",
+        "similarity": 0.327,
+        "via": "use-walk",
+        "why": "From the use, not the text. RC school building in Zone III, cl 1.1.1"
+      },
+      {
+        "id": "IS 1893 (Part 1)",
+        "year": 2016,
+        "title": "Criteria for Earthquake Resistant Design of Structures - Part 1 General Provisions and Buildings",
+        "role": "zone-code",
+        "similarity": 0.245,
+        "via": "zone",
+        "why": "Zone III from Annex E"
+      },
+      {
+        "id": "IS 456",
+        "year": 2000,
+        "title": "Plain and Reinforced Concrete - Code of Practice",
+        "role": "concrete-code",
+        "similarity": 0.337,
+        "via": "cites",
+        "why": "Cited by IS 13920 for design"
+      },
+      {
+        "id": "IS 16651",
+        "year": 2017,
+        "title": "High Strength Deformed Stainless Steel Bars and Wires for Concrete Reinforcement - Specification",
+        "role": "near-miss",
+        "similarity": 0.561,
+        "via": "text",
+        "why": "Close, but for stainless steel bars"
+      },
+      {
+        "id": "IS 19068",
+        "year": 2025,
+        "title": "Continuous Hot-Dip Galvanized Steel Bars for Concrete Reinforcement - Specification",
+        "role": "near-miss",
+        "similarity": 0.547,
+        "via": "text",
+        "why": "Close, but for galvanized bars"
+      },
+      {
+        "id": "IS 16172",
+        "year": 2023,
+        "title": "Reinforcement Couplers for Mechanical Splices of Steel Bars in Concrete - Specification",
+        "role": "near-miss",
+        "similarity": 0.51,
+        "via": "text",
+        "why": "Close, but for reinforcement couplers"
+      },
+      {
+        "id": "IS 13620",
+        "year": 1993,
+        "title": "Fusion Bonded Epoxy Coated Reinforcing Bars - Specification",
+        "role": "near-miss",
+        "similarity": 0.469,
+        "via": "text",
+        "why": "Close, but for epoxy coated bars"
+      }
+    ],
+    "outOfCatalogue": false,
+    "bestSimilarity": 0.72,
+    "threshold": 0.45
+  },
+  "useScores": [
+    {
+      "id": "school",
+      "label": "school building",
+      "similarity": 0.793
+    },
+    {
+      "id": "office",
+      "label": "government office building",
+      "similarity": 0.656
+    },
+    {
+      "id": "hospital",
+      "label": "hospital building",
+      "similarity": 0.506
+    },
+    {
+      "id": "housing",
+      "label": "residential apartment block",
+      "similarity": 0.372
+    },
+    {
+      "id": "road",
+      "label": "road pavement",
+      "similarity": 0.274
+    },
+    {
+      "id": "warehouse",
+      "label": "storage warehouse shed",
+      "similarity": 0.256
+    },
+    {
+      "id": "tank",
+      "label": "overhead water tank",
+      "similarity": 0.188
+    },
+    {
+      "id": "bridge",
+      "label": "road bridge over a river",
+      "similarity": 0.13
+    }
+  ],
+  "probes": [
+    {
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "inputId": "office-chairs",
+      "input": "Office chairs with armrests and adjustable height, 50 numbers",
+      "hits": [],
+      "outOfCatalogue": true,
+      "bestSimilarity": 0.128,
+      "threshold": 0.45
+    },
+    {
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "inputId": "led-lights",
+      "input": "LED street light fittings, 90 W, for municipal roads",
+      "hits": [],
+      "outOfCatalogue": true,
+      "bestSimilarity": 0.228,
+      "threshold": 0.45
+    },
+    {
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "inputId": "rebar-plain-en",
+      "input": "Steel rods for RCC columns and beams, 12 mm and 16 mm",
+      "hits": [
+        {
+          "id": "IS 1786",
+          "year": 2008,
+          "title": "High Strength Deformed Steel Bars and Wires for Concrete Reinforcement - Specification",
+          "role": "product",
+          "similarity": 0.541,
+          "via": "text",
+          "why": "Describes the product, deformed steel bars"
+        },
+        {
+          "id": "IS 16172",
+          "year": 2023,
+          "title": "Reinforcement Couplers for Mechanical Splices of Steel Bars in Concrete - Specification",
+          "role": "near-miss",
+          "similarity": 0.505,
+          "via": "text",
+          "why": "Close, but for reinforcement couplers"
+        },
+        {
+          "id": "IS 16651",
+          "year": 2017,
+          "title": "High Strength Deformed Stainless Steel Bars and Wires for Concrete Reinforcement - Specification",
+          "role": "near-miss",
+          "similarity": 0.496,
+          "via": "text",
+          "why": "Close, but for stainless steel bars"
+        },
+        {
+          "id": "IS 19068",
+          "year": 2025,
+          "title": "Continuous Hot-Dip Galvanized Steel Bars for Concrete Reinforcement - Specification",
+          "role": "near-miss",
+          "similarity": 0.474,
+          "via": "text",
+          "why": "Close, but for galvanized bars"
+        },
+        {
+          "id": "IS 13620",
+          "year": 1993,
+          "title": "Fusion Bonded Epoxy Coated Reinforcing Bars - Specification",
+          "role": "near-miss",
+          "similarity": 0.386,
+          "via": "text",
+          "why": "Close, but for epoxy coated bars"
+        }
+      ],
+      "outOfCatalogue": false,
+      "bestSimilarity": 0.541,
+      "threshold": 0.45
+    },
+    {
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "inputId": "rebar-hi",
+      "input": "कंक्रीट के लिए उच्च शक्ति वाली विकृत स्टील की छड़ें",
+      "hits": [
+        {
+          "id": "IS 1786",
+          "year": 2008,
+          "title": "High Strength Deformed Steel Bars and Wires for Concrete Reinforcement - Specification",
+          "role": "product",
+          "similarity": 0.675,
+          "via": "text",
+          "why": "Describes the product, deformed steel bars"
+        },
+        {
+          "id": "IS 16651",
+          "year": 2017,
+          "title": "High Strength Deformed Stainless Steel Bars and Wires for Concrete Reinforcement - Specification",
+          "role": "near-miss",
+          "similarity": 0.607,
+          "via": "text",
+          "why": "Close, but for stainless steel bars"
+        },
+        {
+          "id": "IS 19068",
+          "year": 2025,
+          "title": "Continuous Hot-Dip Galvanized Steel Bars for Concrete Reinforcement - Specification",
+          "role": "near-miss",
+          "similarity": 0.558,
+          "via": "text",
+          "why": "Close, but for galvanized bars"
+        },
+        {
+          "id": "IS 16172",
+          "year": 2023,
+          "title": "Reinforcement Couplers for Mechanical Splices of Steel Bars in Concrete - Specification",
+          "role": "near-miss",
+          "similarity": 0.555,
+          "via": "text",
+          "why": "Close, but for reinforcement couplers"
+        },
+        {
+          "id": "IS 13620",
+          "year": 1993,
+          "title": "Fusion Bonded Epoxy Coated Reinforcing Bars - Specification",
+          "role": "near-miss",
+          "similarity": 0.479,
+          "via": "text",
+          "why": "Close, but for epoxy coated bars"
+        },
+        {
+          "id": "IS 383",
+          "year": 2016,
+          "title": "Coarse and Fine Aggregate for Concrete - Specification",
+          "role": "near-miss",
+          "similarity": 0.35,
+          "via": "text",
+          "why": "Close, but for concrete aggregate"
+        }
+      ],
+      "outOfCatalogue": false,
+      "bestSimilarity": 0.675,
+      "threshold": 0.45
+    },
+    {
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "inputId": "rebar-hi-colloquial",
+      "input": "आरसीसी कॉलम के लिए टीएमटी सरिया",
+      "hits": [],
+      "outOfCatalogue": true,
+      "bestSimilarity": 0.155,
+      "threshold": 0.45
+    },
+    {
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "inputId": "sand",
+      "input": "River sand and 20 mm crushed stone for concrete",
+      "hits": [
+        {
+          "id": "IS 383",
+          "year": 2016,
+          "title": "Coarse and Fine Aggregate for Concrete - Specification",
+          "role": "product",
+          "similarity": 0.579,
+          "via": "text",
+          "why": "Describes the product, concrete aggregate"
+        },
+        {
+          "id": "IS 1786",
+          "year": 2008,
+          "title": "High Strength Deformed Steel Bars and Wires for Concrete Reinforcement - Specification",
+          "role": "near-miss",
+          "similarity": 0.461,
+          "via": "text",
+          "why": "Close, but for deformed steel bars"
+        },
+        {
+          "id": "IS 16651",
+          "year": 2017,
+          "title": "High Strength Deformed Stainless Steel Bars and Wires for Concrete Reinforcement - Specification",
+          "role": "near-miss",
+          "similarity": 0.377,
+          "via": "text",
+          "why": "Close, but for stainless steel bars"
+        },
+        {
+          "id": "IS 16172",
+          "year": 2023,
+          "title": "Reinforcement Couplers for Mechanical Splices of Steel Bars in Concrete - Specification",
+          "role": "near-miss",
+          "similarity": 0.356,
+          "via": "text",
+          "why": "Close, but for reinforcement couplers"
+        },
+        {
+          "id": "IS 19068",
+          "year": 2025,
+          "title": "Continuous Hot-Dip Galvanized Steel Bars for Concrete Reinforcement - Specification",
+          "role": "near-miss",
+          "similarity": 0.349,
+          "via": "text",
+          "why": "Close, but for galvanized bars"
+        }
+      ],
+      "outOfCatalogue": false,
+      "bestSimilarity": 0.579,
+      "threshold": 0.45
+    }
+  ]
+}

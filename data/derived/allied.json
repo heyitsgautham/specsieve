@@ -1,0 +1,137 @@
+[
+  {
+    "group": "test-method",
+    "id": "IS 228",
+    "title": "Methods for Chemical Analysis of Steels",
+    "shortTitle": "Chemical analysis of steels",
+    "citedYear": null,
+    "latestYear": null,
+    "newer": false,
+    "edge": "cites",
+    "source": {
+      "label": "IS 1786 clause 2, and part listings such as IS 228 (Part 1):1987",
+      "url": "https://archive.org/details/gov.in.is.228.1.1987",
+      "checkedOn": "2026-10-08"
+    }
+  },
+  {
+    "group": "test-method",
+    "id": "IS 1599",
+    "title": "Metallic Materials - Bend Test",
+    "shortTitle": "Bend test",
+    "citedYear": 2012,
+    "latestYear": 2023,
+    "newer": true,
+    "edge": "cites",
+    "source": {
+      "label": "IS 1599:2023, published 10 October 2023, supersedes IS 1599:2012",
+      "url": "https://shop.standards.ie/en-ie/standards/is-1599-2023-191062_saig_bis_bis_3327995",
+      "checkedOn": "2026-10-08"
+    }
+  },
+  {
+    "group": "test-method",
+    "id": "IS 1608 (Part 1)",
+    "title": "Metallic Materials - Tensile Testing - Part 1 Method of Test at Room Temperature",
+    "shortTitle": "Tensile testing at room temperature",
+    "citedYear": 2018,
+    "latestYear": 2022,
+    "newer": true,
+    "edge": "cites",
+    "source": {
+      "label": "IS 1608 (Part 1):2022, identical to ISO 6892-1:2019, supersedes the 2018 edition",
+      "url": "https://www.intertekinform.com/en-us/standards/is-1608-part-1-2022-1169318_saig_bis_bis_3123546/",
+      "checkedOn": "2026-10-08"
+    }
+  },
+  {
+    "group": "test-method",
+    "id": "IS 2770 (Part 1)",
+    "title": "Methods of Testing Bond in Reinforced Concrete - Part 1 Pull-out Test",
+    "shortTitle": "Bond in concrete, pull-out test",
+    "citedYear": 1967,
+    "latestYear": 1967,
+    "newer": false,
+    "edge": "cites",
+    "source": {
+      "label": "IS 2770 (Part 1):1967",
+      "url": "https://law.resource.org/pub/in/bis/S03/is.2770.1.1967.pdf",
+      "checkedOn": "2026-10-08"
+    }
+  },
+  {
+    "group": "supply",
+    "id": "IS 1387",
+    "title": "General Requirements for the Supply of Metallurgical Materials",
+    "shortTitle": "Supply of metallurgical materials",
+    "citedYear": 1993,
+    "latestYear": 1993,
+    "newer": false,
+    "edge": "cites",
+    "source": {
+      "label": "IS 1387:1993",
+      "url": "https://archive.org/details/gov.in.is.1387.1993",
+      "checkedOn": "2026-10-08"
+    }
+  },
+  {
+    "group": "use-code",
+    "id": "IS 456",
+    "title": "Plain and Reinforced Concrete - Code of Practice",
+    "shortTitle": "Plain and reinforced concrete",
+    "citedYear": null,
+    "latestYear": 2000,
+    "newer": false,
+    "edge": "cited-by",
+    "source": {
+      "label": "BIS Know Your Standards, IS 456:2000",
+      "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MTEyNDk=",
+      "checkedOn": "2026-10-08"
+    }
+  },
+  {
+    "group": "use-code",
+    "id": "IS 13920",
+    "title": "Ductile Design and Detailing of Reinforced Concrete Structures Subjected to Seismic Forces - Code of Practice",
+    "shortTitle": "Ductile detailing for seismic forces",
+    "citedYear": null,
+    "latestYear": 2016,
+    "newer": false,
+    "edge": "cited-by",
+    "source": {
+      "label": "BIS Know Your Standards, IS 13920:2016",
+      "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/NTcyNA==",
+      "checkedOn": "2026-10-08"
+    }
+  },
+  {
+    "group": "installation",
+    "id": "IS 2502",
+    "title": "Code of Practice for Bending and Fixing of Bars for Concrete Reinforcement",
+    "shortTitle": "Bending and fixing of bars",
+    "citedYear": null,
+    "latestYear": 1963,
+    "newer": false,
+    "edge": "cited-by",
+    "source": {
+      "label": "BIS Know Your Standards, IS 2502:1963",
+      "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/OTAxMQ==",
+      "checkedOn": "2026-10-08"
+    }
+  },
+  {
+    "group": "installation",
+    "id": "IS 9417",
+    "title": "Welding of High Strength Steel Bars for Reinforced Concrete Construction - Recommendations",
+    "shortTitle": "Welding of high strength bars",
+    "citedYear": 2018,
+    "latestYear": 2018,
+    "newer": false,
+    "edge": "both",
+    "source": {
+      "label": "BIS Know Your Standards, IS 9417:2018",
+      "url": "https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/MTY3ODQ=",
+      "checkedOn": "2026-10-08"
+    }
+  }
+]
