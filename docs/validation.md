@@ -1,0 +1,20 @@
+# Validation
+
+Run everything with `pnpm lint && pnpm typecheck && pnpm test && pnpm build`.
+CI runs the same steps on every push.
+
+| Check | Where | What it proves |
+|---|---|---|
+| 66 Table 3 tests | `engine/test/table3.test.ts` | Each IS 1786 Table 3 entry matches a second, independent typing from the amendment |
+| Parser cases | `engine/test/parse.test.ts` | Open-ended and named grades, Part numbers, the make phrase, Hindi and old English city names |
+| Solver cases | `engine/test/solve.test.ts` | Fe 550D passes on 14.5 exactly, Fe 500S stays "not guaranteed" on the ratio cap and fails overstrength at 650, one gap closes per fix, the final clause does not depend on fix order |
+| Story numbers | `engine/test/story.test.ts` | The hero numbers in `stats.json`, and that `stats.json` matches a fresh derive within a float tolerance |
+| Match file | `engine/test/match.test.ts` | IS 1786 ranks as the product with the citation stripped from the query, the Hindi site reads as a school, unrelated inputs land in "not in our catalogue" |
+
+## Matching, measured
+
+On the sample clause, with the cited standard removed from the query, IS 1786 scores 0.72.
+The next product specifications score 0.56 for stainless bars, 0.55 for galvanized bars, 0.51 for couplers and 0.47 for epoxy-coated bars, and the app shows them as near misses.
+IS 13920 scores 0.33 by text alone, which is why the site walk, not similarity, brings it in.
+The Hindi site text scores 0.79 against "school building", ahead of 0.66 for "government office building".
+"Office chairs" scores 0.13 at best and "LED street light fittings" 0.23, both under the 0.45 threshold.
