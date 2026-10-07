@@ -1,0 +1,9 @@
+packages:
+  - engine
+  - web
+onlyBuiltDependencies:
+  - onnxruntime-node
+  - sharp
+  - protobufjs
+  - esbuild
+  - "@tailwindcss/oxide"

@@ -1,0 +1,23 @@
+{
+  "name": "specsieve",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.26.2",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "engine": "pnpm --filter @specsieve/engine run",
+    "dev": "pnpm --filter @specsieve/web run dev",
+    "build": "pnpm --filter @specsieve/web run build",
+    "start": "pnpm --filter @specsieve/web run start",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "guard": "node scripts/private-names.ts",
+    "record": "node recording/record.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
