@@ -9,11 +9,14 @@
 //
 // Writes recording/out/demo.mp4 (or demo-<ids>.mp4 for --only), and recording/out/scenes.json,
 // which voice_mux.py and voiceover_page.py read. scenes.json also records each scene's peak count
-// of words on screen, and the run warns when a scene passes maxWords (default 60). JPEG frames go to recording/out/frames-*/ and
-// are deleted after encoding. Needs ffmpeg on PATH.
+// of words on screen, sampled every half second, and the run warns when a scene passes maxWords
+// (default 60). JPEG frames go to recording/out/frames-*/ and are deleted after encoding.
+// Needs ffmpeg on PATH.
 //
 // Time. Before the page loads, Playwright's clock replaces Date, timers, requestAnimationFrame
-// and performance.now, and each frame advances it by exactly 1000/fps ms. CSS animations and
+// and performance.now, and each frame advances it by 1000/fps ms. runFor() rounds a fractional step
+// up to a whole millisecond, so the recorder steps whole milliseconds that add up to exactly
+// frame * 1000 / fps, or a 30 fps take's page clock runs 2% fast. CSS animations and
 // transitions are paused and seeked to the same virtual time. If the app also exposes
 // window.__story.advance(ms), it is called each frame too.
 //
@@ -129,21 +132,27 @@ const ctx = {
   evaluate: (fn, arg) => page.evaluate(fn, arg),
 };
 
-// Words a viewer can see now: text nodes in the viewport whose element and ancestors are shown.
-// ponytail: rough, it ignores clipping and overlap, which is enough to catch a wall of text.
+// Words a viewer can see now: text nodes in the viewport, shown, and not clipped away by an
+// overflow box, such as the hidden digits of an odometer.
+// ponytail: ignores overlap, which is enough to catch a wall of text.
 const wordsOnScreen = () => page.evaluate(() => {
   let n = 0;
+  const range = document.createRange();
+  const meets = (a, b) => a.bottom > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right;
+  const view = { top: 0, left: 0, bottom: innerHeight, right: innerWidth };
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const text = walk.currentNode.textContent.trim();
     const el = walk.currentNode.parentElement;
     if (!text || !el || el.closest("#__cursor")) continue;
-    const r = el.getBoundingClientRect();
-    if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+    range.selectNodeContents(walk.currentNode);
+    const r = range.getBoundingClientRect();
+    if (!r.width || !r.height || !meets(r, view)) continue;
     let shown = true;
     for (let e = el; e && shown; e = e.parentElement) {
       const st = getComputedStyle(e);
       shown = st.display !== "none" && st.visibility !== "hidden" && +st.opacity >= 0.15;
+      if (shown && st.overflow !== "visible") shown = meets(r, e.getBoundingClientRect());
     }
     if (shown) n += text.split(/\s+/).length;
   }
@@ -151,8 +160,12 @@ const wordsOnScreen = () => page.evaluate(() => {
 });
 const maxWords = sb.maxWords ?? 60;
 
+let stepped = 0;
+let framesDone = 0;
 async function advance() {
-  await page.clock.runFor(dt);
+  const target = Math.round(++framesDone * dt);
+  await page.clock.runFor(target - stepped);
+  stepped = target;
   await page.evaluate((ms) => {
     window.__story?.advance?.(ms);
     const seen = (window.__seen ??= new WeakMap());
@@ -172,7 +185,6 @@ for (const [i, s] of sb.scenes.entries()) {
   if (s.enter) await s.enter(ctx);
   const actions = Object.entries(s.at ?? {}).map(([k, fn]) => [Number(k), fn]).sort((a, b) => a[0] - b[0]);
   const count = Math.round(s.duration * fps);
-  const samples = new Set([Math.round(count * 0.25), Math.round(count * 0.5), Math.round(count * 0.75), count - 1]);
   let words = 0;
   for (let f = 0; f < count; f++) {
     const sec = f / fps;
@@ -184,7 +196,7 @@ for (const [i, s] of sb.scenes.entries()) {
       await setCursor(cursor, null);
       if (motion.i >= motion.n) { const then = motion.then; motion = null; if (then) await then(); }
     }
-    if (samples.has(f)) words = Math.max(words, await wordsOnScreen());
+    if (f % Math.round(fps / 2) === 0 || f === count - 1) words = Math.max(words, await wordsOnScreen());
     await page.screenshot({ path: path.join(frames, `${String(n++).padStart(6, "0")}.jpg`), type: "jpeg", quality: 90 });
     await advance();
   }
