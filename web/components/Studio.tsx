@@ -8,6 +8,8 @@ import { COMPLETE, direct, isScene, type SceneId, type Stage as StageId } from "
 import { summary } from "@/lib/story";
 import { FIX_ORDER } from "@/lib/engine";
 import { EndCard } from "./EndCard";
+import { FilmScene } from "./film/FilmScene";
+import { filmSummary } from "./film/summary";
 import { SourceCards } from "./SourceCards";
 import { Stage } from "./Stage";
 import { TenderPage } from "./TenderPage";
@@ -21,6 +23,7 @@ function SceneView({ view, film, onTime }: { view: SceneId; film: boolean; onTim
   useEffect(() => {
     onTime(t);
   }, [t, onTime]);
+  if (film) return <FilmScene view={view} t={t} />;
   const ws = direct(view, t);
   if (ws) {
     return (
@@ -70,12 +73,12 @@ export function Studio({ initialView, film, at }: { initialView: string | null; 
         viewRef.current = v;
         markScene(Number(offset) || 0);
       },
-      summary: () => (viewRef.current === "app" ? {} : summary(viewRef.current, tRef.current)),
+      summary: () => (viewRef.current === "app" ? {} : film ? filmSummary(viewRef.current, tRef.current) : summary(viewRef.current, tRef.current)),
     };
     return () => {
       delete window.__story;
     };
-  }, [at]);
+  }, [at, film]);
 
   if (view === "app") return <App />;
   return <SceneView key={view} view={view} film={film} onTime={(t) => {
