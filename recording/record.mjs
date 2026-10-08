@@ -8,7 +8,8 @@
 //   node recording/record.mjs --only 03-hero        re-record one scene into a slice
 //
 // Writes recording/out/demo.mp4 (or demo-<ids>.mp4 for --only), and recording/out/scenes.json,
-// which voice_mux.py and voiceover_page.py read. JPEG frames go to recording/out/frames-*/ and
+// which voice_mux.py and voiceover_page.py read. scenes.json also records each scene's peak count
+// of words on screen, and the run warns when a scene passes maxWords (default 60). JPEG frames go to recording/out/frames-*/ and
 // are deleted after encoding. Needs ffmpeg on PATH.
 //
 // Time. Before the page loads, Playwright's clock replaces Date, timers, requestAnimationFrame
@@ -23,6 +24,7 @@
 //     fps: 30, viewport: { width: 1600, height: 900, scale: 1.2 },   // 1.2 x 1600 = 1920 wide
 //     title: "<Product> demo", leadIn: 0.3,     // leadIn, seconds of quiet before each voice line
 //     clockStart: "2026-10-07T10:00:00",        // what Date.now() reads on the first frame
+//     maxWords: 60,                             // on-screen word budget per scene, a wall of text above it
 //     say: [["IS 694", "I S six nine four"]],  // pronunciation rows for voiceover.html
 //     scenes: [
 //       { id: "01-world", name: "The world", duration: 12,
@@ -39,7 +41,7 @@
 //      hideCursor(), showCursor(), story(method, ...args), evaluate(fn, arg).
 // The cursor is drawn by the page, eased over the given frames, and parks where it stops.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
@@ -56,17 +58,21 @@ const frames = path.join(out, `frames${tag || "-full"}`);
 rmSync(frames, { recursive: true, force: true });
 mkdirSync(frames, { recursive: true });
 
-// Scene windows on the full timeline, whatever is recorded.
+// Scene windows on the full timeline, whatever is recorded. Word counts from an earlier take
+// carry over for scenes this run doesn't record.
+let prev = {};
+try { prev = Object.fromEntries(JSON.parse(readFileSync(path.join(out, "scenes.json"), "utf8")).scenes.map((s) => [s.id, s.words])); } catch {}
 let t = 0;
 const timeline = sb.scenes.map((s) => {
-  const row = { id: s.id, name: s.name ?? s.id, start: +t.toFixed(3), end: +(t + s.duration).toFixed(3), screen: s.screen ?? "", line: s.line ?? "" };
+  const row = { id: s.id, name: s.name ?? s.id, start: +t.toFixed(3), end: +(t + s.duration).toFixed(3), screen: s.screen ?? "", line: s.line ?? "", words: prev[s.id] };
   t += s.duration;
   return row;
 });
-writeFileSync(path.join(out, "scenes.json"), JSON.stringify({
+const writeScenes = () => writeFileSync(path.join(out, "scenes.json"), JSON.stringify({
   title: sb.title ?? "Demo", video: "recording/out/demo.mp4", duration: +t.toFixed(3),
   leadIn: sb.leadIn ?? 0.3, say: sb.say ?? [], scenes: timeline,
 }, null, 2));
+writeScenes();
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.scale ?? 1 });
@@ -123,6 +129,28 @@ const ctx = {
   evaluate: (fn, arg) => page.evaluate(fn, arg),
 };
 
+// Words a viewer can see now: text nodes in the viewport whose element and ancestors are shown.
+// ponytail: rough, it ignores clipping and overlap, which is enough to catch a wall of text.
+const wordsOnScreen = () => page.evaluate(() => {
+  let n = 0;
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const text = walk.currentNode.textContent.trim();
+    const el = walk.currentNode.parentElement;
+    if (!text || !el || el.closest("#__cursor")) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+    let shown = true;
+    for (let e = el; e && shown; e = e.parentElement) {
+      const st = getComputedStyle(e);
+      shown = st.display !== "none" && st.visibility !== "hidden" && +st.opacity >= 0.15;
+    }
+    if (shown) n += text.split(/\s+/).length;
+  }
+  return n;
+});
+const maxWords = sb.maxWords ?? 60;
+
 async function advance() {
   await page.clock.runFor(dt);
   await page.evaluate((ms) => {
@@ -144,6 +172,8 @@ for (const [i, s] of sb.scenes.entries()) {
   if (s.enter) await s.enter(ctx);
   const actions = Object.entries(s.at ?? {}).map(([k, fn]) => [Number(k), fn]).sort((a, b) => a[0] - b[0]);
   const count = Math.round(s.duration * fps);
+  const samples = new Set([Math.round(count * 0.25), Math.round(count * 0.5), Math.round(count * 0.75), count - 1]);
+  let words = 0;
   for (let f = 0; f < count; f++) {
     const sec = f / fps;
     while (actions.length && actions[0][0] <= sec + 1e-9) await actions.shift()[1](ctx);
@@ -154,12 +184,15 @@ for (const [i, s] of sb.scenes.entries()) {
       await setCursor(cursor, null);
       if (motion.i >= motion.n) { const then = motion.then; motion = null; if (then) await then(); }
     }
+    if (samples.has(f)) words = Math.max(words, await wordsOnScreen());
     await page.screenshot({ path: path.join(frames, `${String(n++).padStart(6, "0")}.jpg`), type: "jpeg", quality: 90 });
     await advance();
   }
-  process.stdout.write(`scene ${i + 1}/${sb.scenes.length} ${s.id}, ${n} frames\n`);
+  timeline[i].words = words;
+  process.stdout.write(`scene ${i + 1}/${sb.scenes.length} ${s.id}, ${n} frames, up to ${words} words on screen${words > maxWords ? `, OVER the ${maxWords}-word budget` : ""}\n`);
 }
 await browser.close();
+writeScenes();
 
 const video = path.join(out, `demo${tag}.mp4`);
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(fps), "-i", path.join(frames, "%06d.jpg"),
