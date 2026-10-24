@@ -19,7 +19,8 @@ if (cmd === "build") {
   const match = await matchAll(probes);
   writeMatch(match);
   for (const h of match.sample.hits) console.log(`  ${h.similarity.toFixed(3)}  ${h.role.padEnd(13)} ${h.id}:${h.year}  ${h.via}`);
-  for (const p of match.probes) console.log(`  probe ${p.inputId.padEnd(16)} best ${p.bestSimilarity.toFixed(3)} ${p.outOfCatalogue ? "not in our catalogue" : `top ${p.hits[0]?.id}`}`);
+  for (const p of match.probes)
+    console.log(`  probe ${p.inputId.padEnd(16)} best ${p.bestSimilarity.toFixed(3)} ${p.outOfCatalogue ? "not in our catalogue" : `top ${p.hits[0]?.id}`}`);
   console.log(`  use ${match.useScores.map((u) => `${u.label} ${u.similarity}`).join(", ")}`);
   const { stats } = derive();
   console.log("wrote data/derived/match.json, analysis.json, allied.json, stats.json");

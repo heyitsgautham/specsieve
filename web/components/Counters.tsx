@@ -31,7 +31,10 @@ export function Counters({ items, film }: { items: CounterSpec[]; film: boolean 
     <div className="flex flex-col gap-2">
       {items.map((c) => (
         <div key={c.label} className="grid grid-cols-[96px_1fr] items-center gap-3 rounded-lg border border-rule bg-surface px-4 py-2.5">
-          <div className={cn("flex items-center", film ? "h-[58px] text-[56px]" : "h-[50px] text-[48px]")} style={{ opacity: c.visible ? 1 : 0.18, transition: "opacity 240ms" }}>
+          <div
+            className={cn("flex items-center", film ? "h-[58px] text-[56px]" : "h-[50px] text-[48px]")}
+            style={{ opacity: c.visible ? 1 : 0.18, transition: "opacity 240ms" }}
+          >
             {c.visible ? <Rolling value={c.value} tone={c.tone} /> : <span className="font-mono text-muted">·</span>}
           </div>
           <div>

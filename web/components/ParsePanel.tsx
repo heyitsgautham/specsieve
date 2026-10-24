@@ -5,9 +5,28 @@ import { cn } from "@/lib/utils";
 
 export function ParsePanel({ shown }: { shown: number }) {
   const rows: [string, React.ReactNode, boolean][] = [
-    ["Grade", <>{ANALYSIS.gradePhrase.base}{ANALYSIS.gradePhrase.orHigher ? " or higher, open-ended" : ""}</>, ANALYSIS.gradePhrase.orHigher],
-    ["Standard", <>{ANALYSIS.cited.id}:{ANALYSIS.cited.year}</>, true],
-    ["Sizes", <>{ANALYSIS.sizeMm[0]} mm to {ANALYSIS.sizeMm[1]} mm</>, false],
+    [
+      "Grade",
+      <>
+        {ANALYSIS.gradePhrase.base}
+        {ANALYSIS.gradePhrase.orHigher ? " or higher, open-ended" : ""}
+      </>,
+      ANALYSIS.gradePhrase.orHigher,
+    ],
+    [
+      "Standard",
+      <>
+        {ANALYSIS.cited.id}:{ANALYSIS.cited.year}
+      </>,
+      true,
+    ],
+    [
+      "Sizes",
+      <>
+        {ANALYSIS.sizeMm[0]} mm to {ANALYSIS.sizeMm[1]} mm
+      </>,
+      false,
+    ],
     ["Make", <>{ANALYSIS.makePhrase ?? "none"}, no mark named</>, BEFORE.gaps.some((g) => g.id === "certification")],
   ];
   return (

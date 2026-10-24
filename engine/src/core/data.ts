@@ -82,14 +82,12 @@ export const USE_CODE = {
     mandatoryZones: rulesJson.scope.mandatoryZones.map((z) => (isZone(z) ? z : fail(`zone ${z}`))),
     optionalZones: rulesJson.scope.optionalZones.map((z) => (isZone(z) ? z : fail(`zone ${z}`))),
   },
-  rules: rulesJson.rules.map(
-    (r): UseCodeRule => ({
-      ...r,
-      id: r.id as UseCodeRule["id"],
-      kind: r.kind as UseCodeRule["kind"],
-      zones: r.zones.map((z) => (isZone(z) ? z : fail(`zone ${z}`))),
-    }),
-  ),
+  rules: rulesJson.rules.map((r): UseCodeRule => ({
+    ...r,
+    id: r.id as UseCodeRule["id"],
+    kind: r.kind as UseCodeRule["kind"],
+    zones: r.zones.map((z) => (isZone(z) ? z : fail(`zone ${z}`))),
+  })),
 };
 
 export function rule(id: UseCodeRule["id"]): UseCodeRule {
@@ -122,7 +120,23 @@ function std(s: unknown): StandardRecord {
 }
 
 export const CATALOGUE: readonly StandardRecord[] = [
-  s1786, s13920, s1893p1, s1893p3, s456, s1608, s1599, s228, s1387, s2770, s9417, s2502, s13620, s16172, s16651, s19068, s383,
+  s1786,
+  s13920,
+  s1893p1,
+  s1893p3,
+  s456,
+  s1608,
+  s1599,
+  s228,
+  s1387,
+  s2770,
+  s9417,
+  s2502,
+  s13620,
+  s16172,
+  s16651,
+  s19068,
+  s383,
 ].map(std);
 
 export function standard(id: string): StandardRecord {

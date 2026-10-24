@@ -18,7 +18,11 @@ const noop = () => () => {};
 export function FilmScene({ view, t }: { view: SceneId; t: number }) {
   // The story views place labels from a 3D camera and other float maths, so they draw on the
   // client only. The server sends the empty stage, and the first client frame fills it.
-  const client = useSyncExternalStore(noop, () => true, () => false);
+  const client = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
   if (!client) return <Stage>{null}</Stage>;
   return (
     <Stage>

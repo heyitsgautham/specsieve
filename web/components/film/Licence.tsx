@@ -24,7 +24,9 @@ function Odometer({ from, to, k }: { from: number; to: number; k: number }) {
         return (
           <span key={i} className="relative inline-block h-[64px] overflow-hidden" style={{ width: "0.62em" }}>
             <span className="absolute left-0 top-0 flex flex-col" style={{ transform: `translateY(${-64 * kk}px)` }}>
-              <span className="h-[64px]" style={{ color: same ? "var(--ink)" : "var(--muted)" }}>{d}</span>
+              <span className="h-[64px]" style={{ color: same ? "var(--ink)" : "var(--muted)" }}>
+                {d}
+              </span>
               {kk > 0 && <span className="h-[64px] text-gold">{b[i]}</span>}
             </span>
           </span>
@@ -88,7 +90,11 @@ export function Licence({ t }: { t: number }) {
         {/* the test standards IS 1786 cites, rolled forward to their newer editions */}
         <div className="absolute flex flex-col gap-6" style={{ left: 84, top: 250 }}>
           {NEWER.map((r, i) => (
-            <div key={r.id} className="w-[440px] rounded-xl border border-rule-strong bg-surface px-7 py-5 shadow-[0_20px_44px_-34px_rgba(24,33,43,0.5)]" style={{ opacity: cards[i], transform: `translateX(${(1 - cards[i]) * -24}px)` }}>
+            <div
+              key={r.id}
+              className="w-[440px] rounded-xl border border-rule-strong bg-surface px-7 py-5 shadow-[0_20px_44px_-34px_rgba(24,33,43,0.5)]"
+              style={{ opacity: cards[i], transform: `translateX(${(1 - cards[i]) * -24}px)` }}
+            >
               <div className="flex items-baseline justify-between">
                 <span className="font-sans text-[22px] font-semibold text-ink">{NAME[r.id] ?? r.shortTitle}</span>
                 <span className="font-mono text-[18px] text-muted">{shortId(r.id)}</span>

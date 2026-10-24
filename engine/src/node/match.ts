@@ -49,7 +49,15 @@ function rank(query: number[], vecs: Map<string, number[]>, extra: { id: string;
   const hits: MatchHit[] = [];
   const [top, ...rest] = products;
   if (top) {
-    hits.push({ id: top.s.id, year: top.s.year, title: top.s.title, role: "product", similarity: top.similarity, via: "text", why: `Describes the product, ${top.s.product ?? "as named"}` });
+    hits.push({
+      id: top.s.id,
+      year: top.s.year,
+      title: top.s.title,
+      role: "product",
+      similarity: top.similarity,
+      via: "text",
+      why: `Describes the product, ${top.s.product ?? "as named"}`,
+    });
   }
   const ROLE_ORDER: MatchHit["role"][] = ["use-code", "zone-code", "concrete-code"];
   for (const e of [...extra].sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role))) {
@@ -58,7 +66,15 @@ function rank(query: number[], vecs: Map<string, number[]>, extra: { id: string;
   }
   for (const r of rest) {
     if (r.similarity < NEAR_MISS_FLOOR) continue;
-    hits.push({ id: r.s.id, year: r.s.year, title: r.s.title, role: "near-miss", similarity: r.similarity, via: "text", why: `Close, but for ${r.s.product ?? "another product"}` });
+    hits.push({
+      id: r.s.id,
+      year: r.s.year,
+      title: r.s.title,
+      role: "near-miss",
+      similarity: r.similarity,
+      via: "text",
+      why: `Close, but for ${r.s.product ?? "another product"}`,
+    });
   }
   return hits;
 }

@@ -37,7 +37,9 @@ export function ExportSheet({ state }: { state: WsState }) {
           >
             {copied ? "Copied" : "Copy clause"}
           </Button>
-          <span className="font-sans text-[14px] text-muted">{done ? "Meets every written check. Not a compliance certificate." : "Apply the open fixes to finish the clause."}</span>
+          <span className="font-sans text-[14px] text-muted">
+            {done ? "Meets every written check. Not a compliance certificate." : "Apply the open fixes to finish the clause."}
+          </span>
         </div>
       </article>
       <section>
@@ -61,7 +63,8 @@ export function ExportSheet({ state }: { state: WsState }) {
         </ul>
       </section>
       <p className="font-sans text-[14px] text-muted">
-        As it reads now, the clause admits {s.admitted.length === 1 ? s.admitted[0] : `${s.admitted.length} grades, ${s.admitted.join(", ")}`}. With every fix, it admits {AFTER.admitted.join(", ")} only.
+        As it reads now, the clause admits {s.admitted.length === 1 ? s.admitted[0] : `${s.admitted.length} grades, ${s.admitted.join(", ")}`}. With every fix,
+        it admits {AFTER.admitted.join(", ")} only.
       </p>
     </div>
   );

@@ -6,7 +6,24 @@
 import { GRADES } from "@specsieve/engine/types";
 import { ANALYSIS, BEFORE, STATS, counts, pct } from "@/lib/engine";
 import { clamp01, easeInOut, easeOut, win } from "@/lib/clock";
-import { ADMITTED, Bars, CHIP_H, Count, GradeChip, LABEL_X, LINE_X, Mark, PULL_RATE, PX_PER_PCT, ROW_Y, SHORT, WORST, ZERO_X, promised, type BarState } from "./bars";
+import {
+  ADMITTED,
+  Bars,
+  CHIP_H,
+  Count,
+  GradeChip,
+  LABEL_X,
+  LINE_X,
+  Mark,
+  PULL_RATE,
+  PX_PER_PCT,
+  ROW_Y,
+  SHORT,
+  WORST,
+  ZERO_X,
+  promised,
+  type BarState,
+} from "./bars";
 
 const C = counts(BEFORE);
 const TOKEN_X = (i: number) => 84 + i * 132;
@@ -71,12 +88,26 @@ export function Hero({ t }: { t: number }) {
         <h2 className="absolute left-[84px] top-[40px] font-serif text-[36px] font-semibold text-ink" style={{ opacity: title }}>
           What a supplier can ship
         </h2>
-        <div className="absolute smallcaps text-[16px]" style={{ left: 84, top: TOKEN_Y - 34, opacity: easeOut(win(t, 0.3, 0.4)) * (1 - easeOut(win(t, 5.6, 0.6))) }}>
+        <div
+          className="absolute smallcaps text-[16px]"
+          style={{ left: 84, top: TOKEN_Y - 34, opacity: easeOut(win(t, 0.3, 0.4)) * (1 - easeOut(win(t, 5.6, 0.6))) }}
+        >
           IS 1786, all {STATS.gradesInStandard} grades
         </div>
 
         {/* the sieve, cut to the clause's own words */}
-        <div className="absolute rounded-sm border-2 border-ink" style={{ left: 70, top: MESH_Y, width: 1460, height: MESH_H, opacity: mesh, background: "repeating-linear-gradient(90deg, transparent 0 13px, rgba(24,33,43,0.6) 13px 15px), repeating-linear-gradient(0deg, transparent 0 10px, rgba(24,33,43,0.5) 10px 12px), var(--paper-deep)" }} />
+        <div
+          className="absolute rounded-sm border-2 border-ink"
+          style={{
+            left: 70,
+            top: MESH_Y,
+            width: 1460,
+            height: MESH_H,
+            opacity: mesh,
+            background:
+              "repeating-linear-gradient(90deg, transparent 0 13px, rgba(24,33,43,0.6) 13px 15px), repeating-linear-gradient(0deg, transparent 0 10px, rgba(24,33,43,0.5) 10px 12px), var(--paper-deep)",
+          }}
+        />
         <div className="absolute flex items-center gap-3" style={{ left: 84, top: MESH_Y + MESH_H + 16, opacity: tag }}>
           <span className="font-serif text-[30px] italic text-red">{ANALYSIS.gradePhrase.text}</span>
         </div>
@@ -84,13 +115,23 @@ export function Hero({ t }: { t: number }) {
         {/* the grades, as chips that fall and then label their bars */}
         {GRADES.map((_, i) => {
           const tk = token(i, t);
-          return <GradeChip key={tk.g} g={tk.g} tone={tk.rejected ? "muted" : bars.find((b) => b.g === tk.g)?.tone === "red" ? "red" : "ink"} style={{ left: tk.x, top: tk.y, opacity: tk.o }} />;
+          return (
+            <GradeChip
+              key={tk.g}
+              g={tk.g}
+              tone={tk.rejected ? "muted" : bars.find((b) => b.g === tk.g)?.tone === "red" ? "red" : "ink"}
+              style={{ left: tk.x, top: tk.y, opacity: tk.o }}
+            />
+          );
         })}
 
         <Bars bars={bars} line={line} zero={zero} />
 
         {/* the start of the pull, and the line IS 13920 sets */}
-        <div className="absolute -translate-x-1/2 whitespace-nowrap font-sans text-[17px] text-muted" style={{ left: ZERO_X, top: ROW_Y(0) - 90, opacity: zero }}>
+        <div
+          className="absolute -translate-x-1/2 whitespace-nowrap font-sans text-[17px] text-muted"
+          style={{ left: ZERO_X, top: ROW_Y(0) - 90, opacity: zero }}
+        >
           before the pull
         </div>
         <div className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: LINE_X, top: ROW_Y(0) - 124, opacity: lineLabel }}>
@@ -102,13 +143,30 @@ export function Hero({ t }: { t: number }) {
         {bars
           .filter((b) => b.tone === "red")
           .map((b) => (
-            <div key={b.g} className="tnum absolute w-[80px] -translate-x-1/2 text-center font-mono text-[19px] font-semibold text-red" style={{ left: ZERO_X + PX_PER_PCT * b.stretch + 13, top: b.y - 41, opacity: easeOut(win(t, HERO.stop(b.g), 0.3)) * (b.g === WORST.grade ? 1 - lift : 1) }}>
+            <div
+              key={b.g}
+              className="tnum absolute w-[80px] -translate-x-1/2 text-center font-mono text-[19px] font-semibold text-red"
+              style={{
+                left: ZERO_X + PX_PER_PCT * b.stretch + 13,
+                top: b.y - 41,
+                opacity: easeOut(win(t, HERO.stop(b.g), 0.3)) * (b.g === WORST.grade ? 1 - lift : 1),
+              }}
+            >
               {promised(b.g).toFixed(1)}
             </div>
           ))}
 
         {/* the worst case, raised out of the set */}
-        <div className="absolute rounded-lg border-2 border-red" style={{ left: LABEL_X - 10, top: ROW_Y(ADMITTED.indexOf(WORST.grade)) - 6 * lift - 32, width: ZERO_X + PX_PER_PCT * WORST.elongation + 70 - LABEL_X, height: 64, opacity: lift }} />
+        <div
+          className="absolute rounded-lg border-2 border-red"
+          style={{
+            left: LABEL_X - 10,
+            top: ROW_Y(ADMITTED.indexOf(WORST.grade)) - 6 * lift - 32,
+            width: ZERO_X + PX_PER_PCT * WORST.elongation + 70 - LABEL_X,
+            height: 64,
+            opacity: lift,
+          }}
+        />
 
         {/* the counts, from the solver */}
         <div className="absolute flex flex-col gap-7" style={{ left: 1226, top: 640 - 310 * easeInOut(win(t, 6.0, 1.0)) }}>
@@ -116,7 +174,10 @@ export function Hero({ t }: { t: number }) {
           <Count value={C.below} label="fall short" tone="red" k={shortIn} />
         </div>
 
-        <div className="absolute w-[300px] rounded-xl border border-red/40 bg-surface px-6 py-5 shadow-[0_22px_44px_-26px_rgba(194,65,12,0.55)]" style={{ left: 1226, top: 600, opacity: card, transform: `translateY(${(1 - card) * 18}px)` }}>
+        <div
+          className="absolute w-[300px] rounded-xl border border-red/40 bg-surface px-6 py-5 shadow-[0_22px_44px_-26px_rgba(194,65,12,0.55)]"
+          style={{ left: 1226, top: 600, opacity: card, transform: `translateY(${(1 - card) * 18}px)` }}
+        >
           <p className="font-serif text-[24px] font-semibold leading-snug text-ink">A supplier can ship {WORST.grade}.</p>
           <p className="tnum mt-1 font-mono text-[20px] text-red">Stretch {pct(WORST.elongation)}</p>
           <p className="mt-3 flex items-center gap-2 font-sans text-[19px] font-medium text-green">
@@ -130,4 +191,3 @@ export function Hero({ t }: { t: number }) {
     </div>
   );
 }
-

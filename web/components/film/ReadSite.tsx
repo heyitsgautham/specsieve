@@ -49,7 +49,10 @@ export function ReadSite({ t }: { t: number }) {
     <div className="paper-grain relative h-full w-full overflow-hidden">
       <div className="absolute inset-0" style={{ transform: `scale(${drift})`, transformOrigin: "800px 450px" }}>
         {/* the site, as the officer typed it */}
-        <div className="absolute left-[84px] top-[214px] w-[600px] rounded-xl border border-rule-strong bg-surface px-7 pb-7 pt-5 shadow-[0_24px_50px_-38px_rgba(24,33,43,0.5)]" style={{ opacity: card, transform: `translateY(${(1 - card) * 16}px)` }}>
+        <div
+          className="absolute left-[84px] top-[214px] w-[600px] rounded-xl border border-rule-strong bg-surface px-7 pb-7 pt-5 shadow-[0_24px_50px_-38px_rgba(24,33,43,0.5)]"
+          style={{ opacity: card, transform: `translateY(${(1 - card) * 16}px)` }}
+        >
           <div className="smallcaps text-[16px]">Site</div>
           <div className="mt-3 min-h-[62px] whitespace-nowrap font-deva text-[37px] leading-snug text-ink">
             {SAMPLE.siteText.slice(0, chars)}
@@ -60,7 +63,12 @@ export function ReadSite({ t }: { t: number }) {
           </div>
           <div className="mt-5 flex flex-wrap gap-2.5">
             {[cap(STATS.siteUse), STATS.city].map((c, i) => (
-              <span key={c} data-chip={i} className="rounded-md border border-ink/25 bg-paper px-3 py-1.5 font-sans text-[20px] font-medium text-ink" style={{ opacity: chips[i], transform: `translateY(${(1 - chips[i]) * 10}px)` }}>
+              <span
+                key={c}
+                data-chip={i}
+                className="rounded-md border border-ink/25 bg-paper px-3 py-1.5 font-sans text-[20px] font-medium text-ink"
+                style={{ opacity: chips[i], transform: `translateY(${(1 - chips[i]) * 10}px)` }}
+              >
                 {c}
               </span>
             ))}
@@ -104,7 +112,18 @@ export function ReadSite({ t }: { t: number }) {
                   transition: "background-color 240ms, border-color 240ms",
                 }}
               />
-              <div className="absolute text-center font-serif font-semibold" style={{ left: COL_X(i), width: COL_W, top: BASE + 12, fontSize: lit ? 46 : 34, color: lit ? "var(--red)" : "var(--ink)", opacity: scale[i], transition: "font-size 240ms" }}>
+              <div
+                className="absolute text-center font-serif font-semibold"
+                style={{
+                  left: COL_X(i),
+                  width: COL_W,
+                  top: BASE + 12,
+                  fontSize: lit ? 46 : 34,
+                  color: lit ? "var(--red)" : "var(--ink)",
+                  opacity: scale[i],
+                  transition: "font-size 240ms",
+                }}
+              >
                 {z}
               </div>
             </div>
@@ -114,16 +133,32 @@ export function ReadSite({ t }: { t: number }) {
 
         {/* Chennai drops onto its zone */}
         <div className="absolute flex -translate-x-1/2 flex-col items-center" style={{ left: pinX, top: pinY - 44, opacity: pin }}>
-          <span className="flex items-center justify-center rounded-md bg-ink font-sans text-[20px] font-semibold text-paper" style={{ width: TAG_W, height: TAG_H }}>{STATS.city}</span>
+          <span
+            className="flex items-center justify-center rounded-md bg-ink font-sans text-[20px] font-semibold text-paper"
+            style={{ width: TAG_W, height: TAG_H }}
+          >
+            {STATS.city}
+          </span>
           <span className="h-[18px] w-[2px] bg-ink" />
           <span className="h-3 w-3 rounded-full border-2 border-ink bg-red" />
         </div>
 
         {/* where the earthquake code is mandatory */}
         <svg viewBox="0 0 1600 900" className="pointer-events-none absolute inset-0 h-full w-full">
-          <path d={`M ${bx0} ${by + 22} L ${bx0} ${by} L ${bx1} ${by} L ${bx1} ${by + 22}`} fill="none" stroke="var(--blue)" strokeWidth={2.4} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - bracket} />
+          <path
+            d={`M ${bx0} ${by + 22} L ${bx0} ${by} L ${bx1} ${by} L ${bx1} ${by + 22}`}
+            fill="none"
+            stroke="var(--blue)"
+            strokeWidth={2.4}
+            pathLength={1}
+            strokeDasharray="1 1"
+            strokeDashoffset={1 - bracket}
+          />
         </svg>
-        <div className="absolute -translate-x-1/2 whitespace-nowrap font-sans text-[20px] font-semibold text-blue" style={{ left: (bx0 + bx1) / 2, top: by - 40, opacity: bracketLabel }}>
+        <div
+          className="absolute -translate-x-1/2 whitespace-nowrap font-sans text-[20px] font-semibold text-blue"
+          style={{ left: (bx0 + bx1) / 2, top: by - 40, opacity: bracketLabel }}
+        >
           Earthquake code required here
         </div>
 
@@ -140,7 +175,10 @@ export function ReadSite({ t }: { t: number }) {
         </div>
 
         {/* its one rule for the steel, which the next scene tests */}
-        <div className="absolute flex items-baseline gap-4" style={{ left: COL_X(0), top: 100, opacity: ruleIn, transform: `translateY(${(1 - ruleIn) * 14}px)` }}>
+        <div
+          className="absolute flex items-baseline gap-4"
+          style={{ left: COL_X(0), top: 100, opacity: ruleIn, transform: `translateY(${(1 - ruleIn) * 14}px)` }}
+        >
           <span className="font-serif text-[30px] text-ink">Column steel must stretch at least</span>
           <span className="tnum font-serif text-[56px] font-semibold leading-none text-red">{pct(ELONGATION)}</span>
         </div>

@@ -15,7 +15,18 @@ function DrawnLogo({ t, size }: { t: number; size: number }) {
           <circle cx="16" cy="16" r="11.5" />
         </clipPath>
       </defs>
-      <circle cx="16" cy="16" r="13.5" fill="var(--surface)" stroke="var(--ink)" strokeWidth="2.2" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ring} transform="rotate(-90 16 16)" />
+      <circle
+        cx="16"
+        cy="16"
+        r="13.5"
+        fill="var(--surface)"
+        stroke="var(--ink)"
+        strokeWidth="2.2"
+        pathLength={1}
+        strokeDasharray="1 1"
+        strokeDashoffset={1 - ring}
+        transform="rotate(-90 16 16)"
+      />
       <g clipPath="url(#end-sieve)" stroke="var(--steel)" strokeWidth="1.1">
         {[8, 12, 16, 20, 24].map((v, i) => (
           <g key={v}>

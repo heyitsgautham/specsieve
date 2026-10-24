@@ -23,15 +23,31 @@ function Rules({ widths, tone = "bg-rule-strong/70" }: { widths: number[]; tone?
 /** A red pencil stroke under a phrase, drawn left to right. */
 function Underline({ k }: { k: number }) {
   return (
-    <span className="pointer-events-none absolute -bottom-[5px] left-[-2px] block h-[3px] rounded-full bg-red" style={{ width: `calc(${k * 100}% + ${4 * k}px)`, transform: "rotate(-0.6deg)", transformOrigin: "left" }} />
+    <span
+      className="pointer-events-none absolute -bottom-[5px] left-[-2px] block h-[3px] rounded-full bg-red"
+      style={{ width: `calc(${k * 100}% + ${4 * k}px)`, transform: "rotate(-0.6deg)", transformOrigin: "left" }}
+    />
   );
 }
 
 /** A red pencil loop round a word, drawn as one stroke. */
 function Circle({ k }: { k: number }) {
   return (
-    <svg className="pointer-events-none absolute left-[-11px] top-[-9px] h-[calc(100%+18px)] w-[calc(100%+22px)] overflow-visible" viewBox="0 0 100 60" preserveAspectRatio="none">
-      <path d="M 58 4 C 88 2, 101 16, 98 32 C 95 52, 60 59, 36 56 C 10 53, -2 40, 3 24 C 8 8, 34 2, 64 6" fill="none" stroke="var(--red)" strokeWidth={3.2} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - k} />
+    <svg
+      className="pointer-events-none absolute left-[-11px] top-[-9px] h-[calc(100%+18px)] w-[calc(100%+22px)] overflow-visible"
+      viewBox="0 0 100 60"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M 58 4 C 88 2, 101 16, 98 32 C 95 52, 60 59, 36 56 C 10 53, -2 40, 3 24 C 8 8, 34 2, 64 6"
+        fill="none"
+        stroke="var(--red)"
+        strokeWidth={3.2}
+        strokeLinecap="round"
+        pathLength={1}
+        strokeDasharray="1 1"
+        strokeDashoffset={1 - k}
+      />
     </svg>
   );
 }
@@ -65,7 +81,15 @@ export function Today({ t }: { t: number }) {
         {/* an earlier tender, older paper, slightly askew */}
         <div
           className="absolute rounded-sm border border-rule-strong px-10 pb-12 pt-9 shadow-[0_24px_50px_-36px_rgba(24,33,43,0.55)]"
-          style={{ left: 90, top: 150, width: 560, height: 640, background: "#f3ecda", transform: `rotate(-2.4deg) translateY(${(1 - sheets) * 40}px)`, opacity: sheets * (1 - 0.55 * push) }}
+          style={{
+            left: 90,
+            top: 150,
+            width: 560,
+            height: 640,
+            background: "#f3ecda",
+            transform: `rotate(-2.4deg) translateY(${(1 - sheets) * 40}px)`,
+            opacity: sheets * (1 - 0.55 * push),
+          }}
         >
           <div className="smallcaps text-[16px] text-ink/60">Earlier tender</div>
           <div className="mt-4 h-[14px] w-[62%] rounded-full bg-ink/25" />
@@ -73,7 +97,10 @@ export function Today({ t }: { t: number }) {
             <Rules widths={[94, 88, 70]} tone="bg-ink/12" />
           </div>
           {/* where clause 4.2 sat before it was lifted */}
-          <div className="mt-7 h-[112px] rounded" style={{ background: `rgba(161,98,7,${0.16 * glow})`, outline: fly > 0 ? "1.5px dashed rgba(24,33,43,0.25)" : "none" }} />
+          <div
+            className="mt-7 h-[112px] rounded"
+            style={{ background: `rgba(161,98,7,${0.16 * glow})`, outline: fly > 0 ? "1.5px dashed rgba(24,33,43,0.25)" : "none" }}
+          />
           <div className="mt-7">
             <Rules widths={[90, 96, 64, 0, 92, 84, 58]} tone="bg-ink/12" />
           </div>
@@ -138,18 +165,22 @@ export function Today({ t }: { t: number }) {
         </div>
 
         {/* red pencil notes in the margin */}
-        <div className="absolute font-serif text-[30px] italic text-red" style={{ left: 836, top: 572, opacity: noteA, transform: `translateY(${(1 - noteA) * 8}px)` }}>
+        <div
+          className="absolute font-serif text-[30px] italic text-red"
+          style={{ left: 836, top: 572, opacity: noteA, transform: `translateY(${(1 - noteA) * 8}px)` }}
+        >
           or higher, how high?
         </div>
-        <div className="absolute flex items-baseline gap-3 text-red" style={{ left: 1200, top: 556, opacity: noteB, transform: `translateY(${(1 - noteB) * 8}px)` }}>
+        <div
+          className="absolute flex items-baseline gap-3 text-red"
+          style={{ left: 1200, top: 556, opacity: noteB, transform: `translateY(${(1 - noteB) * 8}px)` }}
+        >
           <span className="tnum font-serif text-[64px] font-semibold leading-none">{STATS.citedEdition}</span>
           <span className="font-serif text-[26px] italic leading-tight">edition</span>
         </div>
       </div>
 
-      <div className="absolute left-14 top-11 font-serif text-[30px] font-semibold text-ink">
-        Today
-      </div>
+      <div className="absolute left-14 top-11 font-serif text-[30px] font-semibold text-ink">Today</div>
     </div>
   );
 }

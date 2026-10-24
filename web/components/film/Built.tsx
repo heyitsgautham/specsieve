@@ -47,7 +47,16 @@ export function Built({ t }: { t: number }) {
               const c = i % COLS;
               const k = easeOut(win(t, tickAt(r, c), 0.25));
               return (
-                <div key={i} className="relative flex items-center justify-center rounded-[5px] border" style={{ width: CELL, height: CELL * 0.58, borderColor: k > 0.5 ? "rgba(21,128,61,0.55)" : "var(--rule-strong)", background: `rgba(21,128,61,${0.1 * k})` }}>
+                <div
+                  key={i}
+                  className="relative flex items-center justify-center rounded-[5px] border"
+                  style={{
+                    width: CELL,
+                    height: CELL * 0.58,
+                    borderColor: k > 0.5 ? "rgba(21,128,61,0.55)" : "var(--rule-strong)",
+                    background: `rgba(21,128,61,${0.1 * k})`,
+                  }}
+                >
                   <span style={{ opacity: k, transform: `scale(${0.5 + 0.5 * k})` }}>
                     <Mark ok size={20} />
                   </span>
@@ -66,20 +75,29 @@ export function Built({ t }: { t: number }) {
         </div>
 
         {/* the use code, with the clause numbers the film kept back until now */}
-        <div className="absolute w-[706px] rounded-xl border border-rule-strong bg-surface px-8 py-6 shadow-[0_20px_44px_-34px_rgba(24,33,43,0.5)]" style={{ left: 810, top: 150, opacity: cardA, transform: `translateY(${(1 - cardA) * 22}px)` }}>
+        <div
+          className="absolute w-[706px] rounded-xl border border-rule-strong bg-surface px-8 py-6 shadow-[0_20px_44px_-34px_rgba(24,33,43,0.5)]"
+          style={{ left: 810, top: 150, opacity: cardA, transform: `translateY(${(1 - cardA) * 22}px)` }}
+        >
           <div className="font-mono text-[22px] font-semibold text-blue">IS 13920:2016, Amendment 2</div>
           <div className="mt-1 font-sans text-[18px] text-muted">November 2020, clause 5.3.1</div>
           <div className="tnum mt-3 font-serif text-[24px] leading-snug text-ink">
             Elongation at least {ELONG.toFixed(1)}&nbsp;%, strength ratio {LO.toFixed(2)} to {HI.toFixed(2)}
           </div>
         </div>
-        <div className="absolute w-[706px] rounded-xl border border-rule-strong bg-surface px-8 py-6 shadow-[0_20px_44px_-34px_rgba(24,33,43,0.5)]" style={{ left: 810, top: 386, opacity: cardB, transform: `translateY(${(1 - cardB) * 22}px)` }}>
+        <div
+          className="absolute w-[706px] rounded-xl border border-rule-strong bg-surface px-8 py-6 shadow-[0_20px_44px_-34px_rgba(24,33,43,0.5)]"
+          style={{ left: 810, top: 386, opacity: cardB, transform: `translateY(${(1 - cardB) * 22}px)` }}
+        >
           <div className="font-mono text-[22px] font-semibold text-gold">{STATS.qcoSo}</div>
           <div className="mt-2 whitespace-nowrap font-serif text-[24px] leading-snug text-ink">{STATS.qcoName}</div>
         </div>
 
         {/* what is ours */}
-        <div className="absolute flex items-center gap-3 rounded-md border border-red/50 bg-surface px-4 py-2.5" style={{ left: 810, top: 610, opacity: note, transform: `translateY(${(1 - note) * 10}px)` }}>
+        <div
+          className="absolute flex items-center gap-3 rounded-md border border-red/50 bg-surface px-4 py-2.5"
+          style={{ left: 810, top: 610, opacity: note, transform: `translateY(${(1 - note) * 10}px)` }}
+        >
           <span className="font-sans text-[21px] font-medium text-red">Clause 4.2 is a sample we wrote</span>
         </div>
       </div>

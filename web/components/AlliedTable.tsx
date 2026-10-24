@@ -45,7 +45,11 @@ export function AlliedTable({ shown, amber }: { shown: number; amber: boolean })
               return (
                 <div
                   key={r.id}
-                  className={cn("grid grid-cols-[150px_1fr_64px_72px] items-baseline gap-x-3 rounded px-1 py-[5px] transition-colors duration-300", hot && "bg-gold-wash", !vis && "invisible")}
+                  className={cn(
+                    "grid grid-cols-[150px_1fr_64px_72px] items-baseline gap-x-3 rounded px-1 py-[5px] transition-colors duration-300",
+                    hot && "bg-gold-wash",
+                    !vis && "invisible",
+                  )}
                   style={vis ? { animation: "rise-in 220ms var(--ease-out) both" } : undefined}
                 >
                   <span className="tnum font-mono text-[15px] text-ink">{r.id}</span>
@@ -60,8 +64,12 @@ export function AlliedTable({ shown, amber }: { shown: number; amber: boolean })
           </div>
         );
       })}
-      <p className="mt-4 border-t border-rule pt-3 font-sans text-[15px] leading-snug text-muted" style={{ opacity: shown > 12 ? 1 : 0, transition: "opacity 240ms" }}>
-        Cited years from IS 1786 clause 2 as Amendment 4 rewrote it. A dot marks a code that cites IS 1786, per BIS cross-reference data. IS 228 is a series, and each part carries its own year. IS 2062 stays off while its latest edition is unsettled.
+      <p
+        className="mt-4 border-t border-rule pt-3 font-sans text-[15px] leading-snug text-muted"
+        style={{ opacity: shown > 12 ? 1 : 0, transition: "opacity 240ms" }}
+      >
+        Cited years from IS 1786 clause 2 as Amendment 4 rewrote it. A dot marks a code that cites IS 1786, per BIS cross-reference data. IS 228 is a series,
+        and each part carries its own year. IS 2062 stays off while its latest edition is unsettled.
       </p>
     </div>
   );

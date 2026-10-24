@@ -3,7 +3,14 @@ import { FIX_ORDER, SAMPLE, admittedBy, buildFixes, checkGrade, chooseGrade, gra
 import type { ClauseRequirements } from "../src/types";
 
 const input = { clauseText: SAMPLE.clauseText, useCodeApplies: true };
-const NONE: ClauseRequirements = { grade: { base: "Fe 500", orHigher: true }, citedYear: 1985, tsYsRange: null, proofStressCap: null, agtTested: null, standardMark: false };
+const NONE: ClauseRequirements = {
+  grade: { base: "Fe 500", orHigher: true },
+  citedYear: 1985,
+  tsYsRange: null,
+  proofStressCap: null,
+  agtTested: null,
+  standardMark: false,
+};
 
 describe("admitted set", () => {
   it("'Fe 500 or higher' admits the eight grades from Fe 500 up", () => {

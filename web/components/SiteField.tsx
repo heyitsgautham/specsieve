@@ -9,8 +9,22 @@ export function ReadingChips({ shown, compact = false }: { shown: number; compac
   const top = MATCH.useScores[0];
   const chips: { k: string; v: React.ReactNode }[] = [
     { k: "Product", v: ANALYSIS.product },
-    { k: "Use", v: <>{ANALYSIS.site.use} <span className="tnum font-mono text-muted">match {sim(top.similarity)}</span></> },
-    { k: "City", v: <>{ANALYSIS.site.city} <span className="font-deva text-muted">{ANALYSIS.site.cityMatchedOn}</span></> },
+    {
+      k: "Use",
+      v: (
+        <>
+          {ANALYSIS.site.use} <span className="tnum font-mono text-muted">match {sim(top.similarity)}</span>
+        </>
+      ),
+    },
+    {
+      k: "City",
+      v: (
+        <>
+          {ANALYSIS.site.city} <span className="font-deva text-muted">{ANALYSIS.site.cityMatchedOn}</span>
+        </>
+      ),
+    },
     { k: `Zone ${STATS.zone}`, v: <span className="tnum font-mono">Z = {STATS.z.toFixed(2)}</span> },
   ];
   return (
@@ -36,7 +50,11 @@ export function SiteField({ state, compact }: { state: WsState; compact: boolean
     <section className="rounded-lg border border-rule bg-surface">
       <header className="flex items-center justify-between border-b border-rule px-5 py-3">
         <span className="smallcaps text-ink">Site and use</span>
-        {compact ? <span className="font-deva text-[17px] text-ink">{SAMPLE.siteText}</span> : <span className="font-sans text-[15px] text-muted">any language</span>}
+        {compact ? (
+          <span className="font-deva text-[17px] text-ink">{SAMPLE.siteText}</span>
+        ) : (
+          <span className="font-sans text-[15px] text-muted">any language</span>
+        )}
       </header>
       <div className={cn("px-5 py-4", compact && "hidden")}>
         {!compact && (

@@ -12,7 +12,9 @@ export function summary(view: SceneId | "app", t: number): Partial<StoryStats> {
       return { citedEdition: STATS.citedEdition };
     case "03-read": {
       const s = direct(view, t)!;
-      return s.editionChip > 0 ? { citedEdition: STATS.citedEdition, currentEdition: STATS.currentEdition, amendmentCount: STATS.amendmentCount, zone: STATS.zone, z: STATS.z } : { zone: STATS.zone, z: STATS.z };
+      return s.editionChip > 0
+        ? { citedEdition: STATS.citedEdition, currentEdition: STATS.currentEdition, amendmentCount: STATS.amendmentCount, zone: STATS.zone, z: STATS.z }
+        : { zone: STATS.zone, z: STATS.z };
     }
     case "04-hero": {
       const s = direct(view, t)!;

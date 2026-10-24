@@ -92,8 +92,20 @@ export function Workspace({ state, film, onStage, onApply, onReject }: Workspace
               <Counters
                 film={film}
                 items={[
-                  { label: "grades admitted", value: now.admitted, visible: state.showAdmitted, from: before.admitted, tone: now.admitted > 1 ? "ink" : "green" },
-                  { label: `below ${STATS.elongationMin}\u00a0% elongation`, value: below, visible: state.showBelow, from: state.applied.includes("fix-grade") ? before.below : undefined, tone: below > 0 ? "red" : "green" },
+                  {
+                    label: "grades admitted",
+                    value: now.admitted,
+                    visible: state.showAdmitted,
+                    from: before.admitted,
+                    tone: now.admitted > 1 ? "ink" : "green",
+                  },
+                  {
+                    label: `below ${STATS.elongationMin}\u00a0% elongation`,
+                    value: below,
+                    visible: state.showBelow,
+                    from: state.applied.includes("fix-grade") ? before.below : undefined,
+                    tone: below > 0 ? "red" : "green",
+                  },
                   { label: "open gaps", value: now.gaps, visible: state.showGaps, from: before.gaps, tone: now.gaps > 0 ? "red" : "green" },
                 ]}
               />

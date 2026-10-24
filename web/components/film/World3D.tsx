@@ -47,7 +47,10 @@ export function World3D({ t }: { t: number }) {
       <canvas ref={canvas} width={STAGE_W} height={STAGE_H} className="absolute inset-0 h-full w-full" />
 
       {/* the place, with the zone from IS 1893 */}
-      <div className="absolute left-14 top-12 flex items-center gap-3 rounded-md border border-rule-strong bg-surface/95 px-4 py-2.5 shadow-[0_1px_0_rgba(0,0,0,0.04)]" style={{ opacity: chip, transform: `translateY(${(1 - chip) * 10}px)` }}>
+      <div
+        className="absolute left-14 top-12 flex items-center gap-3 rounded-md border border-rule-strong bg-surface/95 px-4 py-2.5 shadow-[0_1px_0_rgba(0,0,0,0.04)]"
+        style={{ opacity: chip, transform: `translateY(${(1 - chip) * 10}px)` }}
+      >
         <span className="font-sans text-[20px] font-semibold text-ink">{STATS.city}</span>
         <span className="h-4 w-px bg-rule-strong" />
         <span className="font-sans text-[20px] text-ink">Zone {STATS.zone}</span>
@@ -56,7 +59,10 @@ export function World3D({ t }: { t: number }) {
       </div>
 
       {/* what the block is */}
-      <div className="absolute max-w-[300px] font-serif text-[24px] italic leading-snug text-ink" style={{ left: blockAt.x + 18, top: blockAt.y - 70, opacity: block }}>
+      <div
+        className="absolute max-w-[300px] font-serif text-[24px] italic leading-snug text-ink"
+        style={{ left: blockAt.x + 18, top: blockAt.y - 70, opacity: block }}
+      >
         Three-storey RC frame, a new school block
       </div>
 
@@ -77,7 +83,10 @@ export function World3D({ t }: { t: number }) {
           strokeWidth={1.8}
         />
       </svg>
-      <div className="absolute left-14 rounded-md bg-paper px-3 py-1 font-sans text-[20px] font-medium text-ink shadow-[0_0_0_1px_var(--rule)]" style={{ top: 828, opacity: quake }}>
+      <div
+        className="absolute left-14 rounded-md bg-paper px-3 py-1 font-sans text-[20px] font-medium text-ink shadow-[0_0_0_1px_var(--rule)]"
+        style={{ top: 828, opacity: quake }}
+      >
         Ground motion
       </div>
 
@@ -96,12 +105,18 @@ export function World3D({ t }: { t: number }) {
         <path d={`M ${a0.x + 12} ${a0.y - 84} L ${a0.x} ${a0.y - 78} L ${a0.x + 12} ${a0.y - 72}`} fill="none" stroke="var(--red)" strokeWidth={2} />
         <path d={`M ${a1.x - 12} ${a1.y - 84} L ${a1.x} ${a1.y - 78} L ${a1.x - 12} ${a1.y - 72}`} fill="none" stroke="var(--red)" strokeWidth={2} />
       </svg>
-      <div className="absolute -translate-x-1/2 font-serif text-[34px] italic text-red" style={{ left: (a0.x + a1.x) / 2, top: (a0.y + a1.y) / 2 - 150, opacity: dim }}>
+      <div
+        className="absolute -translate-x-1/2 font-serif text-[34px] italic text-red"
+        style={{ left: (a0.x + a1.x) / 2, top: (a0.y + a1.y) / 2 - 150, opacity: dim }}
+      >
         elongation
       </div>
 
       {/* the tender line that buys this steel */}
-      <div className="absolute left-14 right-14 rounded-md border border-rule-strong bg-paper-deep/95 px-6 py-4" style={{ bottom: 44, opacity: strip, transform: `translateY(${(1 - easeInOut(strip)) * 60}px)` }}>
+      <div
+        className="absolute left-14 right-14 rounded-md border border-rule-strong bg-paper-deep/95 px-6 py-4"
+        style={{ bottom: 44, opacity: strip, transform: `translateY(${(1 - easeInOut(strip)) * 60}px)` }}
+      >
         <div className="smallcaps mb-1.5 text-[15px]">One tender line buys this steel</div>
         <p className="font-serif text-[22px] leading-[1.45] text-ink">{SAMPLE.clauseText}</p>
       </div>

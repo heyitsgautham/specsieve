@@ -2,21 +2,7 @@
 // the single source the video, deck, README and form read. Needs match.json, not the model.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
-import {
-  CATALOGUE,
-  FIX_ORDER,
-  QCO,
-  SAMPLE,
-  TABLE3,
-  alliedRows,
-  gradeRow,
-  parseClause,
-  readSite,
-  rule,
-  solve,
-  standard,
-  useCodeApplies,
-} from "../core";
+import { CATALOGUE, FIX_ORDER, QCO, SAMPLE, TABLE3, alliedRows, gradeRow, parseClause, readSite, rule, solve, standard, useCodeApplies } from "../core";
 import type { ClauseAnalysis, MatchFile, StoryStats } from "../types";
 import { ROOT } from "./paths";
 
@@ -62,7 +48,8 @@ export function story(match: MatchFile): { analysis: ClauseAnalysis; stats: Stor
   const after = solve([...FIX_ORDER], input);
   if (!before.worstCase || !after.fixedGrade) throw new Error("the solver found no worst case or no fix grade");
 
-  const fails = (ruleId: string) => before.admitted.filter((g) => before.checks.some((c) => c.grade === g && c.ruleId === ruleId && c.status === "fails")).length;
+  const fails = (ruleId: string) =>
+    before.admitted.filter((g) => before.checks.some((c) => c.grade === g && c.ruleId === ruleId && c.status === "fails")).length;
   const product = standard(analysis.cited.id);
   const allied = alliedRows(product.id);
   const productHit = match.sample.hits.find((h) => h.role === "product");

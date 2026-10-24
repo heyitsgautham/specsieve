@@ -64,17 +64,41 @@ mkdirSync(frames, { recursive: true });
 // Scene windows on the full timeline, whatever is recorded. Word counts from an earlier take
 // carry over for scenes this run doesn't record.
 let prev = {};
-try { prev = Object.fromEntries(JSON.parse(readFileSync(path.join(out, "scenes.json"), "utf8")).scenes.map((s) => [s.id, s.words])); } catch { /* no earlier take, so no word counts to carry */ }
+try {
+  prev = Object.fromEntries(JSON.parse(readFileSync(path.join(out, "scenes.json"), "utf8")).scenes.map((s) => [s.id, s.words]));
+} catch {
+  /* no earlier take, so no word counts to carry */
+}
 let t = 0;
 const timeline = sb.scenes.map((s) => {
-  const row = { id: s.id, name: s.name ?? s.id, start: +t.toFixed(3), end: +(t + s.duration).toFixed(3), screen: s.screen ?? "", line: s.line ?? "", words: prev[s.id] };
+  const row = {
+    id: s.id,
+    name: s.name ?? s.id,
+    start: +t.toFixed(3),
+    end: +(t + s.duration).toFixed(3),
+    screen: s.screen ?? "",
+    line: s.line ?? "",
+    words: prev[s.id],
+  };
   t += s.duration;
   return row;
 });
-const writeScenes = () => writeFileSync(path.join(out, "scenes.json"), JSON.stringify({
-  title: sb.title ?? "Demo", video: "recording/out/demo.mp4", duration: +t.toFixed(3),
-  leadIn: sb.leadIn ?? 0.3, say: sb.say ?? [], scenes: timeline,
-}, null, 2));
+const writeScenes = () =>
+  writeFileSync(
+    path.join(out, "scenes.json"),
+    JSON.stringify(
+      {
+        title: sb.title ?? "Demo",
+        video: "recording/out/demo.mp4",
+        duration: +t.toFixed(3),
+        leadIn: sb.leadIn ?? 0.3,
+        say: sb.say ?? [],
+        scenes: timeline,
+      },
+      null,
+      2,
+    ),
+  );
 writeScenes();
 
 const browser = await chromium.launch();
@@ -90,7 +114,8 @@ await page.addInitScript(() => {
     const c = document.createElement("div");
     c.id = "__cursor";
     c.style.cssText = "position:fixed;left:0;top:0;width:26px;height:26px;z-index:2147483647;pointer-events:none;display:none;transform:translate(-3px,-2px)";
-    c.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 2l17 9-7.5 1.8L9 20z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    c.innerHTML =
+      '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 2l17 9-7.5 1.8L9 20z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     document.documentElement.appendChild(c);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", draw);
@@ -105,12 +130,17 @@ const centre = async (sel) => {
   if (!b) throw new Error(`no element for ${sel}`);
   return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
 };
-const setCursor = (p, show) => page.evaluate(([x, y, s]) => {
-  const c = document.getElementById("__cursor");
-  if (!c) return;
-  c.style.left = x + "px"; c.style.top = y + "px";
-  if (s !== null) c.style.display = s ? "block" : "none";
-}, [p.x, p.y, show]);
+const setCursor = (p, show) =>
+  page.evaluate(
+    ([x, y, s]) => {
+      const c = document.getElementById("__cursor");
+      if (!c) return;
+      c.style.left = x + "px";
+      c.style.top = y + "px";
+      if (s !== null) c.style.display = s ? "block" : "none";
+    },
+    [p.x, p.y, show],
+  );
 
 const ctx = {
   page,
@@ -125,7 +155,13 @@ const ctx = {
     motion = { from: { ...cursor }, to: await centre(sel), n, i: 0, then };
     await setCursor(cursor, true);
   },
-  click: (sel, n = 14) => ctx.pointTo(sel, n, () => page.locator(sel).first().evaluate((el) => el.click())),
+  click: (sel, n = 14) =>
+    ctx.pointTo(sel, n, () =>
+      page
+        .locator(sel)
+        .first()
+        .evaluate((el) => el.click()),
+    ),
   hideCursor: () => setCursor(cursor, false),
   showCursor: () => setCursor(cursor, true),
   story: (method, ...args) => page.evaluate(([m, a]) => window.__story?.[m]?.(...a), [method, args]),
@@ -135,29 +171,30 @@ const ctx = {
 // Words a viewer can see now: text nodes in the viewport, shown, and not clipped away by an
 // overflow box, such as the hidden digits of an odometer.
 // ponytail: ignores overlap, which is enough to catch a wall of text.
-const wordsOnScreen = () => page.evaluate(() => {
-  let n = 0;
-  const range = document.createRange();
-  const meets = (a, b) => a.bottom > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right;
-  const view = { top: 0, left: 0, bottom: innerHeight, right: innerWidth };
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (walk.nextNode()) {
-    const text = walk.currentNode.textContent.trim();
-    const el = walk.currentNode.parentElement;
-    if (!text || !el || el.closest("#__cursor")) continue;
-    range.selectNodeContents(walk.currentNode);
-    const r = range.getBoundingClientRect();
-    if (!r.width || !r.height || !meets(r, view)) continue;
-    let shown = true;
-    for (let e = el; e && shown; e = e.parentElement) {
-      const st = getComputedStyle(e);
-      shown = st.display !== "none" && st.visibility !== "hidden" && +st.opacity >= 0.15;
-      if (shown && st.overflow !== "visible") shown = meets(r, e.getBoundingClientRect());
+const wordsOnScreen = () =>
+  page.evaluate(() => {
+    let n = 0;
+    const range = document.createRange();
+    const meets = (a, b) => a.bottom > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right;
+    const view = { top: 0, left: 0, bottom: innerHeight, right: innerWidth };
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const text = walk.currentNode.textContent.trim();
+      const el = walk.currentNode.parentElement;
+      if (!text || !el || el.closest("#__cursor")) continue;
+      range.selectNodeContents(walk.currentNode);
+      const r = range.getBoundingClientRect();
+      if (!r.width || !r.height || !meets(r, view)) continue;
+      let shown = true;
+      for (let e = el; e && shown; e = e.parentElement) {
+        const st = getComputedStyle(e);
+        shown = st.display !== "none" && st.visibility !== "hidden" && +st.opacity >= 0.15;
+        if (shown && st.overflow !== "visible") shown = meets(r, e.getBoundingClientRect());
+      }
+      if (shown) n += text.split(/\s+/).length;
     }
-    if (shown) n += text.split(/\s+/).length;
-  }
-  return n;
-});
+    return n;
+  });
 const maxWords = sb.maxWords ?? 60;
 
 let stepped = 0;
@@ -183,7 +220,9 @@ let n = 0;
 for (const [i, s] of sb.scenes.entries()) {
   if (only.length && !only.includes(s.id)) continue;
   if (s.enter) await s.enter(ctx);
-  const actions = Object.entries(s.at ?? {}).map(([k, fn]) => [Number(k), fn]).sort((a, b) => a[0] - b[0]);
+  const actions = Object.entries(s.at ?? {})
+    .map(([k, fn]) => [Number(k), fn])
+    .sort((a, b) => a[0] - b[0]);
   const count = Math.round(s.duration * fps);
   let words = 0;
   for (let f = 0; f < count; f++) {
@@ -194,21 +233,50 @@ for (const [i, s] of sb.scenes.entries()) {
       const k = ease(Math.min(1, motion.i / motion.n));
       cursor = { x: motion.from.x + (motion.to.x - motion.from.x) * k, y: motion.from.y + (motion.to.y - motion.from.y) * k };
       await setCursor(cursor, null);
-      if (motion.i >= motion.n) { const then = motion.then; motion = null; if (then) await then(); }
+      if (motion.i >= motion.n) {
+        const then = motion.then;
+        motion = null;
+        if (then) await then();
+      }
     }
     if (f % Math.round(fps / 2) === 0 || f === count - 1) words = Math.max(words, await wordsOnScreen());
     await page.screenshot({ path: path.join(frames, `${String(n++).padStart(6, "0")}.jpg`), type: "jpeg", quality: 90 });
     await advance();
   }
   timeline[i].words = words;
-  process.stdout.write(`scene ${i + 1}/${sb.scenes.length} ${s.id}, ${n} frames, up to ${words} words on screen${words > maxWords ? `, OVER the ${maxWords}-word budget` : ""}\n`);
+  process.stdout.write(
+    `scene ${i + 1}/${sb.scenes.length} ${s.id}, ${n} frames, up to ${words} words on screen${words > maxWords ? `, OVER the ${maxWords}-word budget` : ""}\n`,
+  );
 }
 await browser.close();
 writeScenes();
 
 const video = path.join(out, `demo${tag}.mp4`);
-execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(fps), "-i", path.join(frames, "%06d.jpg"),
-  "-vf", "scale=1920:1080:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
-  "-movflags", "+faststart", video], { stdio: "inherit" });
+execFileSync(
+  "ffmpeg",
+  [
+    "-y",
+    "-loglevel",
+    "error",
+    "-framerate",
+    String(fps),
+    "-i",
+    path.join(frames, "%06d.jpg"),
+    "-vf",
+    "scale=1920:1080:flags=lanczos",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "slow",
+    "-crf",
+    "17",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
+    video,
+  ],
+  { stdio: "inherit" },
+);
 rmSync(frames, { recursive: true, force: true });
 console.log(`wrote ${video}, ${n} frames, ${(n / fps).toFixed(1)} s, and recording/out/scenes.json`);

@@ -9,15 +9,7 @@ export interface SourceRef {
   checkedOn: IsoDate;
 }
 
-export type StandardRole =
-  | "product"
-  | "use-code"
-  | "zone-code"
-  | "concrete-code"
-  | "test-method"
-  | "supply"
-  | "installation"
-  | "near-miss";
+export type StandardRole = "product" | "use-code" | "zone-code" | "concrete-code" | "test-method" | "supply" | "installation" | "near-miss";
 
 export interface Amendment {
   no: number;
@@ -46,19 +38,7 @@ export interface StandardRecord {
   source: SourceRef;
 }
 
-export const GRADES = [
-  "Fe 415",
-  "Fe 415D",
-  "Fe 415S",
-  "Fe 500",
-  "Fe 500D",
-  "Fe 500S",
-  "Fe 550",
-  "Fe 550D",
-  "Fe 600",
-  "Fe 650",
-  "Fe 700",
-] as const;
+export const GRADES = ["Fe 415", "Fe 415D", "Fe 415S", "Fe 500", "Fe 500D", "Fe 500S", "Fe 550", "Fe 550D", "Fe 600", "Fe 650", "Fe 700"] as const;
 
 export type Grade = (typeof GRADES)[number];
 

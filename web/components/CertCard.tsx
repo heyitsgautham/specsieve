@@ -25,8 +25,12 @@ export function CertCard({ k }: { k: number }) {
         <p className="font-sans text-[15px] leading-snug text-ink">
           Serial {QCO.serial} covers {QCO.standard} bars and wires, {QCO.minSizeMm} mm and above.
         </p>
-        <p className="font-sans text-[15px] leading-snug text-ink">BIS {QCO.mark} under a licence, {QCO.scheme.split(",")[0]}.</p>
-        <p className="rounded-md bg-gold-wash px-3 py-2 font-sans text-[15px] font-medium leading-snug text-gold">Check the licence scope on BIS Care at delivery.</p>
+        <p className="font-sans text-[15px] leading-snug text-ink">
+          BIS {QCO.mark} under a licence, {QCO.scheme.split(",")[0]}.
+        </p>
+        <p className="rounded-md bg-gold-wash px-3 py-2 font-sans text-[15px] font-medium leading-snug text-gold">
+          Check the licence scope on BIS Care at delivery.
+        </p>
       </div>
     </section>
   );

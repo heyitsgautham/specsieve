@@ -34,7 +34,10 @@ export function GradeChip({ g, tone = "ink", style }: { g: Grade; tone?: "ink" |
   const color = tone === "red" ? "var(--red)" : tone === "green" ? "var(--green)" : tone === "muted" ? "var(--muted)" : "var(--ink)";
   const border = tone === "red" ? "rgba(194,65,12,0.55)" : tone === "green" ? "rgba(21,128,61,0.6)" : "rgba(24,33,43,0.22)";
   return (
-    <div className="absolute flex items-baseline justify-center gap-1.5 rounded-md border bg-surface" style={{ width: CHIP_W, height: CHIP_H, paddingTop: 9, borderColor: border, color, ...style }}>
+    <div
+      className="absolute flex items-baseline justify-center gap-1.5 rounded-md border bg-surface"
+      style={{ width: CHIP_W, height: CHIP_H, paddingTop: 9, borderColor: border, color, ...style }}
+    >
       <span className="font-sans text-[17px]">Fe</span>
       <span className="tnum font-mono text-[25px] font-semibold leading-none">{g.replace("Fe ", "")}</span>
     </div>
@@ -99,7 +102,9 @@ export function Bars({ bars, line, zero }: { bars: BarState[]; line: number; zer
       {bars.map((b) => (
         <Rod key={b.g} s={b} />
       ))}
-      {line > 0 && <line x1={LINE_X} y1={y0 - 16} x2={LINE_X} y2={y0 - 16 + (y1 - y0 + 16) * line} stroke="var(--ink)" strokeWidth={2.4} strokeDasharray="10 7" />}
+      {line > 0 && (
+        <line x1={LINE_X} y1={y0 - 16} x2={LINE_X} y2={y0 - 16 + (y1 - y0 + 16) * line} stroke="var(--ink)" strokeWidth={2.4} strokeDasharray="10 7" />
+      )}
     </svg>
   );
 }

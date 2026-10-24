@@ -161,7 +161,7 @@ function specimenPose(lift: number) {
   const k1 = clamp01(lift / 0.45);
   const k2 = clamp01((lift - 0.35) / 0.65);
   const pos = from.clone().lerp(out, easeOut(k1)).lerp(SPEC, easeInOut(k2));
-  return { pos, rotZ: -Math.PI / 2 * easeInOut(k2) };
+  return { pos, rotZ: (-Math.PI / 2) * easeInOut(k2) };
 }
 
 /** World positions of the gauge marks now, and before any stretch, for the overlay. */
@@ -359,7 +359,16 @@ export class World {
         walls.push(panel(clear, wh, WALL, [[0.55, 0.9, 2.5, 1.4]], (g) => g.translate(x0, y0, ZS[0])));
         // classroom wall on the corridor, a door and a window
         walls.push(
-          panel(clear, wh, WALL, [[0.3, 0, 0.95, 2.15], [1.75, 1.0, 1.4, 1.1]], (g) => g.translate(x0, y0, ZS[1])),
+          panel(
+            clear,
+            wh,
+            WALL,
+            [
+              [0.3, 0, 0.95, 2.15],
+              [1.75, 1.0, 1.4, 1.1],
+            ],
+            (g) => g.translate(x0, y0, ZS[1]),
+          ),
         );
         // corridor parapet on the upper floors
         if (s > 0) walls.push(box(clear, 1.0, 0.15, x0 + clear / 2, y0 + 0.5, ZS[2] + 0.12));
@@ -399,7 +408,14 @@ export class World {
     }
 
     // The column we open: its concrete, which turns see-through, and the cage inside.
-    this.focusMat = new THREE.MeshLambertMaterial({ color: "#e2d9c7", transparent: true, opacity: 1, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    this.focusMat = new THREE.MeshLambertMaterial({
+      color: "#e2d9c7",
+      transparent: true,
+      opacity: 1,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
     this.focusEdges = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.55 });
     const fc = box(COL, STOREY, COL, FOCUS.x, STOREY / 2, FOCUS.z);
     const focus = new THREE.Mesh(fc, this.focusMat);
@@ -438,7 +454,7 @@ export class World {
     this.cage.add(this.stubs);
     // Ties, closer together near the floor and the beam, as ductile detailing asks.
     const tieYs: number[] = [];
-    for (let y = 0.08; y < STOREY - 0.1; ) {
+    for (let y = 0.08; y < STOREY - 0.1;) {
       tieYs.push(y);
       y += y < 0.7 || y > STOREY - 1.2 ? 0.1 : 0.2;
     }
@@ -479,7 +495,13 @@ export class World {
     this.specMeshes = [];
     const len = SPEC_L * (1 + r.strain);
     const gap = 0.05 * r.snap;
-    const parts: [number, number, number][] = r.snap > 0 ? [[0, 0.5, -gap / 2], [0.5, 1, gap / 2]] : [[0, 1, 0]];
+    const parts: [number, number, number][] =
+      r.snap > 0
+        ? [
+            [0, 0.5, -gap / 2],
+            [0.5, 1, gap / 2],
+          ]
+        : [[0, 1, 0]];
     for (const [a, b, shift] of parts) {
       const pts = barProfile(len, r.strain, r.neck, a, b);
       // Once it snaps, each broken end narrows to a cup and cone.

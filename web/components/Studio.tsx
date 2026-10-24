@@ -81,7 +81,14 @@ export function Studio({ initialView, film, at }: { initialView: string | null; 
   }, [at, film]);
 
   if (view === "app") return <App />;
-  return <SceneView key={view} view={view} film={film} onTime={(t) => {
+  return (
+    <SceneView
+      key={view}
+      view={view}
+      film={film}
+      onTime={(t) => {
         tRef.current = t;
-      }} />;
+      }}
+    />
+  );
 }

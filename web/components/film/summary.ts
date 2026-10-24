@@ -35,7 +35,12 @@ export function filmSummary(view: SceneId, t: number): Partial<StoryStats> {
     case "05-fix": {
       const landed = FIX_AT.filter((at) => t >= at + 0.6).length;
       const now = landed ? STEPS[landed - 1] : c;
-      const out: Partial<StoryStats> = { elongationMin: STATS.elongationMin, currentEdition: STATS.currentEdition, admittedBefore: c.admitted, gapsBefore: c.gaps };
+      const out: Partial<StoryStats> = {
+        elongationMin: STATS.elongationMin,
+        currentEdition: STATS.currentEdition,
+        admittedBefore: c.admitted,
+        gapsBefore: c.gaps,
+      };
       if (landed > GRADE_FIX) Object.assign(out, { admittedAfter: now.admitted, fixedGrade: STATS.fixedGrade });
       if (landed === FIX_AT.length) Object.assign(out, { gapsAfter: now.gaps, qcoYear: STATS.qcoYear });
       return out;

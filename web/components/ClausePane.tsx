@@ -41,7 +41,13 @@ export function ClauseText({ state, onReject, film, dense = false }: { state: Ws
   return (
     <p
       className={cn("ruled relative font-serif text-ink", dense ? "text-[18px]" : film ? "text-[20px]" : "text-[19px]")}
-      style={{ ["--lh" as string]: dense ? "31px" : "36px", lineHeight: dense ? "31px" : "36px", paddingLeft: 60, paddingRight: 8, ["--rule-offset" as string]: "0px" }}
+      style={{
+        ["--lh" as string]: dense ? "31px" : "36px",
+        lineHeight: dense ? "31px" : "36px",
+        paddingLeft: 60,
+        paddingRight: 8,
+        ["--rule-offset" as string]: "0px",
+      }}
     >
       {s.segments.map((seg, i) => {
         const keepKey = keepKeys[i];
@@ -61,7 +67,13 @@ export function ClauseText({ state, onReject, film, dense = false }: { state: Ws
             <span
               key={`${seg.fixId}-del`}
               className={cn("trk-del", land(seg.fixId, "animate-[del-land_420ms_var(--ease-out)_both]"))}
-              style={{ opacity: state.clean ? 0 : 1, fontSize: state.clean ? 0 : undefined, lineHeight: state.clean ? 0 : undefined, marginRight: state.clean || !/^[A-Za-z0-9]/.test(s.segments[i + 1]?.text ?? "") ? 0 : "0.3em", transition: "opacity 260ms, font-size 380ms 180ms, margin 380ms 180ms" }}
+              style={{
+                opacity: state.clean ? 0 : 1,
+                fontSize: state.clean ? 0 : undefined,
+                lineHeight: state.clean ? 0 : undefined,
+                marginRight: state.clean || !/^[A-Za-z0-9]/.test(s.segments[i + 1]?.text ?? "") ? 0 : "0.3em",
+                transition: "opacity 260ms, font-size 380ms 180ms, margin 380ms 180ms",
+              }}
             >
               {seg.text}
             </span>
@@ -87,7 +99,10 @@ export function ClauseText({ state, onReject, film, dense = false }: { state: Ws
               </span>
             )}
             {cert && state.glow && (
-              <span className="cite-chip animate-[ins-land_420ms_var(--ease-out)_both]" style={{ color: "var(--gold)", background: "var(--gold-wash)", borderColor: "rgba(161,98,7,0.45)", whiteSpace: "normal" }}>
+              <span
+                className="cite-chip animate-[ins-land_420ms_var(--ease-out)_both]"
+                style={{ color: "var(--gold)", background: "var(--gold-wash)", borderColor: "rgba(161,98,7,0.45)", whiteSpace: "normal" }}
+              >
                 check licence scope on BIS Care
               </span>
             )}
@@ -116,7 +131,10 @@ export function ClausePane({ state, film, onReject, dense = false }: { state: Ws
       </header>
       <div className="px-3 pb-3 pt-2.5" style={{ minHeight: 110 }}>
         {k <= 0 ? (
-          <p className="ruled py-0 pl-[60px] font-serif text-[19px] italic leading-[36px] text-muted/70" style={{ ["--lh" as string]: "36px", ["--rule-offset" as string]: "0px" }}>
+          <p
+            className="ruled py-0 pl-[60px] font-serif text-[19px] italic leading-[36px] text-muted/70"
+            style={{ ["--lh" as string]: "36px", ["--rule-offset" as string]: "0px" }}
+          >
             Paste a tender clause
           </p>
         ) : (

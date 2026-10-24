@@ -41,12 +41,20 @@ export function syncClock() {
 
 /** Seconds since the current scene started. */
 export function useSceneTime(): number {
-  return useSyncExternalStore(subscribe, () => (now - sceneStart) / 1000, () => 0);
+  return useSyncExternalStore(
+    subscribe,
+    () => (now - sceneStart) / 1000,
+    () => 0,
+  );
 }
 
 /** Milliseconds on the page clock, for tweens that start whenever a value changes. */
 export function useNow(): number {
-  return useSyncExternalStore(subscribe, () => now, () => 0);
+  return useSyncExternalStore(
+    subscribe,
+    () => now,
+    () => 0,
+  );
 }
 
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);

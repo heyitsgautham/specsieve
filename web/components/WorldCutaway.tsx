@@ -29,7 +29,14 @@ function Draw({ p, children }: { p: number; children: React.ReactNode }) {
 function Building({ t }: { t: number }) {
   const fill = (start: number) => easeOut(win(t, start, 0.6));
   return (
-    <g stroke="var(--steel)" strokeWidth={1.6} fill="none" strokeLinejoin="round" style={{ vectorEffect: "non-scaling-stroke" }} className="[&_*]:[vector-effect:non-scaling-stroke]">
+    <g
+      stroke="var(--steel)"
+      strokeWidth={1.6}
+      fill="none"
+      strokeLinejoin="round"
+      style={{ vectorEffect: "non-scaling-stroke" }}
+      className="[&_*]:[vector-effect:non-scaling-stroke]"
+    >
       {/* ground and earth hatch */}
       <Draw p={win(t, 0, 0.7)}>
         <line pathLength={1} x1={140} y1={GROUND} x2={1460} y2={GROUND} stroke="var(--ink)" strokeWidth={2} />
@@ -65,7 +72,10 @@ function Building({ t }: { t: number }) {
       ))}
       {/* parapet */}
       <Draw p={win(t, 2.0, 0.5)}>
-        <polyline pathLength={1} points={`${COLS[0] - 22},${LEVELS[2] - SLAB} ${COLS[0] - 22},${LEVELS[2] - SLAB - 34} ${COLS[5] + 22},${LEVELS[2] - SLAB - 34} ${COLS[5] + 22},${LEVELS[2] - SLAB}`} />
+        <polyline
+          pathLength={1}
+          points={`${COLS[0] - 22},${LEVELS[2] - SLAB} ${COLS[0] - 22},${LEVELS[2] - SLAB - 34} ${COLS[5] + 22},${LEVELS[2] - SLAB - 34} ${COLS[5] + 22},${LEVELS[2] - SLAB}`}
+        />
       </Draw>
       {/* infill windows, a door in the middle bay */}
       {[GROUND, LEVELS[0], LEVELS[1]].map((bottom, s) =>
@@ -116,7 +126,16 @@ function JointCage({ show, red }: { show: number; red: number }) {
       {/* column bars, the right one is the bar we follow */}
       <line x1={left + 4} y1={440} x2={left + 4} y2={700} stroke="var(--ink)" strokeWidth={1.7} strokeLinecap="round" />
       <line x1={left + COL_W - 4} y1={440} x2={left + COL_W - 4} y2={700} stroke="var(--ink)" strokeWidth={1.7} strokeLinecap="round" />
-      <line x1={left + COL_W - 4} y1={top + BEAM_D + 4} x2={left + COL_W - 4} y2={680} stroke="var(--red)" strokeWidth={2.4} strokeLinecap="round" opacity={red} />
+      <line
+        x1={left + COL_W - 4}
+        y1={top + BEAM_D + 4}
+        x2={left + COL_W - 4}
+        y2={680}
+        stroke="var(--red)"
+        strokeWidth={2.4}
+        strokeLinecap="round"
+        opacity={red}
+      />
     </g>
   );
 }
@@ -246,7 +265,10 @@ export function WorldCutaway({ t }: { t: number }) {
       <div className="absolute max-w-[250px] font-serif text-[22px] italic leading-snug text-ink" style={{ left: 1290, top: 300, opacity: blockLabel }}>
         Three-storey RC frame, a new school block
       </div>
-      <div className="absolute left-14 top-[146px] rounded-md bg-paper/92 px-3 py-1.5 font-serif text-[24px] italic text-ink shadow-[0_0_0_1px_var(--rule)]" style={{ opacity: jointLabel * (1 - tagLift) }}>
+      <div
+        className="absolute left-14 top-[146px] rounded-md bg-paper/92 px-3 py-1.5 font-serif text-[24px] italic text-ink shadow-[0_0_0_1px_var(--rule)]"
+        style={{ opacity: jointLabel * (1 - tagLift) }}
+      >
         Beam-column joint, column bar in red
       </div>
 
@@ -260,7 +282,13 @@ export function WorldCutaway({ t }: { t: number }) {
         {/* bundle tag */}
         <div
           className="absolute flex items-center gap-2 rounded-[5px] border-[1.5px] border-ink bg-gold-wash px-3 py-1.5 font-mono text-[16px] text-ink"
-          style={{ right: 36, top: 196 - tagLift * 8, opacity: inset, transform: `rotate(${-5 + tagLift * 5}deg)`, boxShadow: tagLift > 0 ? `0 ${8 * tagLift}px ${14 * tagLift}px -8px rgba(24,33,43,0.45)` : undefined }}
+          style={{
+            right: 36,
+            top: 196 - tagLift * 8,
+            opacity: inset,
+            transform: `rotate(${-5 + tagLift * 5}deg)`,
+            boxShadow: tagLift > 0 ? `0 ${8 * tagLift}px ${14 * tagLift}px -8px rgba(24,33,43,0.45)` : undefined,
+          }}
         >
           <span className="inline-block h-2.5 w-2.5 rounded-full border-[1.5px] border-ink bg-paper" />
           bundle tag, clause 4.2
@@ -269,7 +297,16 @@ export function WorldCutaway({ t }: { t: number }) {
 
       {/* link from the tag to the tender line */}
       <svg viewBox="0 0 1600 900" className="pointer-events-none absolute inset-0 h-full w-full">
-        <path d="M 1380 700 C 1380 740 1320 742 1270 766" stroke="var(--ink)" strokeWidth={1.6} fill="none" strokeDasharray="6 6" pathLength={1} style={{ strokeDasharray: `${link} 1` }} opacity={link > 0 ? 1 : 0} />
+        <path
+          d="M 1380 700 C 1380 740 1320 742 1270 766"
+          stroke="var(--ink)"
+          strokeWidth={1.6}
+          fill="none"
+          strokeDasharray="6 6"
+          pathLength={1}
+          style={{ strokeDasharray: `${link} 1` }}
+          opacity={link > 0 ? 1 : 0}
+        />
       </svg>
 
       {/* the tender line that buys the steel */}

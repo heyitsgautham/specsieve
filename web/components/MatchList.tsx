@@ -78,7 +78,9 @@ function Row({ h, shown, pulse, editionChip }: { h: MatchHit; shown: boolean; pu
         )}
       </div>
       {walked ? (
-        <div className={cn("whitespace-nowrap pt-0.5 text-right font-serif text-[16px] italic", h.via === "use-walk" ? "text-blue" : "text-muted")}>{VIA[h.via]}</div>
+        <div className={cn("whitespace-nowrap pt-0.5 text-right font-serif text-[16px] italic", h.via === "use-walk" ? "text-blue" : "text-muted")}>
+          {VIA[h.via]}
+        </div>
       ) : (
         <div className={cn("tnum whitespace-nowrap pt-0.5 font-mono text-[15px]", near ? "text-muted/80" : "text-muted")}>
           match <span className={near ? "" : "text-ink"}>{sim(h.similarity)}</span>
@@ -99,7 +101,8 @@ export function MatchList({ shown, pulseHit, editionChip }: { shown: number; pul
         <span className="font-mono text-[14px] text-muted">{STATS.standardsInCatalogue} in catalogue</span>
       </header>
       <p className="helper mb-3 font-sans text-[14px] text-muted">
-        Ranked by meaning with {MATCH.sample.hits.length ? "multilingual sentence embeddings" : "embeddings"}. Match is cosine similarity, not a probability. The site walk adds codes the text never names.
+        Ranked by meaning with {MATCH.sample.hits.length ? "multilingual sentence embeddings" : "embeddings"}. Match is cosine similarity, not a probability.
+        The site walk adds codes the text never names.
       </p>
       <ol className="space-y-2">
         {main.map((h, i) => (

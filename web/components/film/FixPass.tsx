@@ -64,9 +64,7 @@ export function FixPass({ t }: { t: number }) {
   return (
     <div className="paper-grain relative h-full w-full overflow-hidden">
       <div className="absolute inset-0" style={{ transform: `scale(${push})`, transformOrigin: "800px 470px" }}>
-        <h2 className="absolute left-[84px] top-[40px] font-serif text-[36px] font-semibold text-ink">
-          SpecSieve rewrites clause 4.2
-        </h2>
+        <h2 className="absolute left-[84px] top-[40px] font-serif text-[36px] font-semibold text-ink">SpecSieve rewrites clause 4.2</h2>
         {/* the grade phrase as a tracked change */}
         <div className="absolute flex items-baseline gap-4 font-serif text-[28px]" style={{ left: 84, top: 98, opacity: intro }}>
           <span className="relative text-red">
@@ -80,7 +78,12 @@ export function FixPass({ t }: { t: number }) {
 
         {/* bar labels, in their rows */}
         {bars.map((b) => (
-          <GradeChip key={b.g} g={b.g} tone={b.tone === "green" ? "green" : b.tone === "red" ? "red" : "ink"} style={{ left: LABEL_X, top: b.y - CHIP_H / 2, opacity: b.opacity }} />
+          <GradeChip
+            key={b.g}
+            g={b.g}
+            tone={b.tone === "green" ? "green" : b.tone === "red" ? "red" : "ink"}
+            style={{ left: LABEL_X, top: b.y - CHIP_H / 2, opacity: b.opacity }}
+          />
         ))}
 
         <Bars bars={bars} line={1} zero={1} />
@@ -92,14 +95,37 @@ export function FixPass({ t }: { t: number }) {
           <span className="ml-2 font-sans text-[20px] text-ink">needed</span>
         </div>
         {/* the survivor's promise, past the line */}
-        <div className="tnum absolute w-[80px] -translate-x-1/2 text-center font-mono text-[21px] font-semibold text-green" style={{ left: ZERO_X + PX_PER_PCT * promised(SURVIVOR) + 13, top: ROW_Y(3.5) - 44, opacity: easeOut(win(t, g + 2.2, 0.4)) }}>
+        <div
+          className="tnum absolute w-[80px] -translate-x-1/2 text-center font-mono text-[21px] font-semibold text-green"
+          style={{ left: ZERO_X + PX_PER_PCT * promised(SURVIVOR) + 13, top: ROW_Y(3.5) - 44, opacity: easeOut(win(t, g + 2.2, 0.4)) }}
+        >
           {promised(SURVIVOR).toFixed(1)}
         </div>
 
         {/* the two counts */}
         <div className="absolute flex flex-col gap-6" style={{ left: 1190, top: 178, opacity: intro }}>
-          <Count value={rolled(t, START.admitted, STEPS.map((s) => s.admitted))} label="grades admitted" tone={t >= g + 0.6 ? "green" : "ink"} k={1} from={fromIn > 0 ? START.admitted : undefined} />
-          <Count value={rolled(t, START.gaps, STEPS.map((s) => s.gaps))} label="open gaps" tone={t >= FIX_AT[5] + 0.6 ? "green" : "red"} k={1} from={fromIn > 0 ? START.gaps : undefined} />
+          <Count
+            value={rolled(
+              t,
+              START.admitted,
+              STEPS.map((s) => s.admitted),
+            )}
+            label="grades admitted"
+            tone={t >= g + 0.6 ? "green" : "ink"}
+            k={1}
+            from={fromIn > 0 ? START.admitted : undefined}
+          />
+          <Count
+            value={rolled(
+              t,
+              START.gaps,
+              STEPS.map((s) => s.gaps),
+            )}
+            label="open gaps"
+            tone={t >= FIX_AT[5] + 0.6 ? "green" : "red"}
+            k={1}
+            from={fromIn > 0 ? START.gaps : undefined}
+          />
         </div>
 
         {/* the six gaps, each ticking as its fix lands, with the source it cites */}
@@ -118,7 +144,10 @@ export function FixPass({ t }: { t: number }) {
                 <span className="whitespace-nowrap font-sans text-[20px] font-medium" style={{ color: k > 0.5 ? "var(--ink)" : "var(--red)" }}>
                   {gp.label}
                 </span>
-                <span className="ml-auto whitespace-nowrap rounded border border-blue/35 bg-blue-wash px-1.5 py-0.5 font-mono text-[15px] text-blue" style={{ opacity: k, transform: `translateX(${(1 - k) * 10}px)` }}>
+                <span
+                  className="ml-auto whitespace-nowrap rounded border border-blue/35 bg-blue-wash px-1.5 py-0.5 font-mono text-[15px] text-blue"
+                  style={{ opacity: k, transform: `translateX(${(1 - k) * 10}px)` }}
+                >
                   {gp.source}
                 </span>
               </div>

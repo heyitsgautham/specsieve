@@ -6,14 +6,27 @@ import { FIX_ORDER } from "@specsieve/engine/core";
 import type { WsState } from "@/lib/scenes";
 import { cn } from "@/lib/utils";
 
-export function FixList({ state, film, onApply, onReject }: { state: WsState; film: boolean; onApply?: (id: string) => void; onReject?: (id: string) => void }) {
+export function FixList({
+  state,
+  film,
+  onApply,
+  onReject,
+}: {
+  state: WsState;
+  film: boolean;
+  onApply?: (id: string) => void;
+  onReject?: (id: string) => void;
+}) {
   const open = new Set(solveSample(state.applied).gaps.map((g) => g.id));
   return (
     <section className="rounded-lg border border-rule bg-surface" style={{ opacity: state.showGaps ? 1 : 0, transition: "opacity 260ms" }}>
       <header className="flex items-center justify-between border-b border-rule px-4 py-2.5">
         <span className="smallcaps text-ink">Gaps and fixes</span>
         {!film && onApply && open.size > 0 && (
-          <button onClick={() => FIX_ORDER.forEach((f) => !state.applied.includes(f) && onApply(f))} className="rounded border border-green/50 px-2 py-0.5 font-sans text-[14px] font-medium text-green hover:bg-green-wash">
+          <button
+            onClick={() => FIX_ORDER.forEach((f) => !state.applied.includes(f) && onApply(f))}
+            className="rounded border border-green/50 px-2 py-0.5 font-sans text-[14px] font-medium text-green hover:bg-green-wash"
+          >
             Apply all
           </button>
         )}
