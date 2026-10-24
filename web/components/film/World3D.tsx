@@ -6,7 +6,8 @@ import { useLayoutEffect, useRef } from "react";
 import * as THREE from "three";
 import { SAMPLE, STATS } from "@/lib/engine";
 import { clamp01, easeInOut, easeOut, win } from "@/lib/clock";
-import { FOCUS, STAGE_H, STAGE_W, T, World, cameraFor, gaugeMarks, rig, toStage } from "./school-scene";
+import { FOCUS, STAGE_H, STAGE_W, T, cameraFor, gaugeMarks, rig, toStage } from "./school-rig";
+import { World } from "./school-scene";
 
 /** When the place chip appears, shared with the numbers summary. */
 export const CHIP_AT = 0.7;
