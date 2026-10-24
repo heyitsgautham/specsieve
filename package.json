@@ -11,16 +11,23 @@
     "dev": "pnpm --filter @specsieve/web run dev",
     "build": "pnpm --filter @specsieve/web run build",
     "start": "pnpm --filter @specsieve/web run start",
-    "lint": "pnpm -r run lint",
+    "lint": "eslint . && pnpm -r run lint",
     "typecheck": "pnpm -r run typecheck",
     "test": "vitest run",
     "guard": "node scripts/private-names.ts",
     "record": "node recording/record.mjs",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@eslint/js": "9.39.5",
     "@vitest/coverage-v8": "5.0.3",
+    "eslint": "9.39.5",
+    "globals": "17.13.0",
     "playwright": "1.63.0",
+    "prettier": "3.9.9",
+    "typescript-eslint": "8.71.1",
     "vitest": "5.0.3"
   }
 }

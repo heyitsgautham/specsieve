@@ -64,7 +64,7 @@ mkdirSync(frames, { recursive: true });
 // Scene windows on the full timeline, whatever is recorded. Word counts from an earlier take
 // carry over for scenes this run doesn't record.
 let prev = {};
-try { prev = Object.fromEntries(JSON.parse(readFileSync(path.join(out, "scenes.json"), "utf8")).scenes.map((s) => [s.id, s.words])); } catch {}
+try { prev = Object.fromEntries(JSON.parse(readFileSync(path.join(out, "scenes.json"), "utf8")).scenes.map((s) => [s.id, s.words])); } catch { /* no earlier take, so no word counts to carry */ }
 let t = 0;
 const timeline = sb.scenes.map((s) => {
   const row = { id: s.id, name: s.name ?? s.id, start: +t.toFixed(3), end: +(t + s.duration).toFixed(3), screen: s.screen ?? "", line: s.line ?? "", words: prev[s.id] };
