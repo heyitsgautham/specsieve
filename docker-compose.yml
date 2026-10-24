@@ -1,0 +1,16 @@
+# One service: the web app, built from the Dockerfile and served on http://localhost:3108.
+# The app has no database or backend of its own. Optional display names come from .env,
+# see .env.example. The image's HEALTHCHECK polls GET /api/health.
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_PRODUCT: ${NEXT_PUBLIC_PRODUCT:-}
+        NEXT_PUBLIC_PS: ${NEXT_PUBLIC_PS:-}
+        NEXT_PUBLIC_EVENT: ${NEXT_PUBLIC_EVENT:-}
+        NEXT_PUBLIC_TAGLINE: ${NEXT_PUBLIC_TAGLINE:-}
+    image: specsieve-web
+    ports:
+      - "3108:3108"
+    restart: unless-stopped

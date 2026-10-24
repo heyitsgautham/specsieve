@@ -1,0 +1,15 @@
+.git
+**/node_modules
+**/.next
+coverage
+data/local
+recording/out
+recording/frames*
+recording/vo*
+**/.env*
+!.env.example
+**/*.tsbuildinfo
+*.mp4
+*.mov
+*.wav
+*.m4a
