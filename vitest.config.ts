@@ -1,0 +1,16 @@
+// One test run for the whole workspace: `pnpm test` from the repo root runs every project's
+// suite, and `pnpm test:coverage` adds V8 coverage with the thresholds below.
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    projects: ["engine"],
+    coverage: {
+      provider: "v8",
+      include: ["engine/src/core/**/*.ts"],
+      reporter: ["text-summary", "text", "lcov"],
+      reportsDirectory: "coverage",
+      thresholds: { lines: 90, functions: 90, statements: 90, branches: 75 },
+    },
+  },
+});

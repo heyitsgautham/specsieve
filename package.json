@@ -13,11 +13,14 @@
     "start": "pnpm --filter @specsieve/web run start",
     "lint": "pnpm -r run lint",
     "typecheck": "pnpm -r run typecheck",
-    "test": "pnpm -r run test",
+    "test": "vitest run",
     "guard": "node scripts/private-names.ts",
-    "record": "node recording/record.mjs"
+    "record": "node recording/record.mjs",
+    "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
-    "playwright": "1.63.0"
+    "@vitest/coverage-v8": "5.0.3",
+    "playwright": "1.63.0",
+    "vitest": "5.0.3"
   }
 }
