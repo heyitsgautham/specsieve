@@ -4,10 +4,13 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    projects: ["engine"],
+    projects: ["engine", "web"],
     coverage: {
       provider: "v8",
-      include: ["engine/src/core/**/*.ts"],
+      include: ["engine/src/core/**/*.ts", "web/lib/**/*.ts", "web/app/api/**/*.ts"],
+      // The frame loop and React hooks in clock.ts need a browser, and the recorder exercises
+      // them there. Its pure easing helpers have tests in web/test/clock.test.ts.
+      exclude: ["web/lib/clock.ts"],
       reporter: ["text-summary", "text", "lcov"],
       reportsDirectory: "coverage",
       thresholds: { lines: 90, functions: 90, statements: 90, branches: 75 },
