@@ -56,6 +56,8 @@ pnpm engine match "steel rods for RCC columns"     # rank the catalogue for any 
 
 `pnpm engine build` and `pnpm engine match` fetch a 118 MB quantized embedding model into `data/local/` on first run.
 `pnpm engine derive` needs no model and reproduces the committed files byte for byte.
+The CLI prints results to stdout and logs progress and errors to stderr.
+It exits 0 when done, 1 on a failure and 2 on bad usage, and it checks `data/samples/probes.json` before embedding anything.
 
 For a production server, run `pnpm build`, then `pnpm start`.
 The build fetches the four Google fonts in `web/app/layout.tsx`, so it needs network access.
@@ -107,6 +109,8 @@ Copy [.env.example](.env.example) to `web/.env.local` for `pnpm dev`, or to `.en
 | `NEXT_PUBLIC_TAGLINE` | `web/lib/brand.ts`, the title card's second line | `See what your spec lets through.` |
 | `PRIVATE_TERMS` | `scripts/private-names.ts`, extra terms kept out of commits, split on `\|` | empty |
 | `PUBLIC_ENV_KEYS` | `scripts/private-names.ts`, `NEXT_PUBLIC_` keys allowed in commits | `NEXT_PUBLIC_PRODUCT,NEXT_PUBLIC_TAGLINE` |
+| `LOG_LEVEL` | `engine/src/node/log.ts`, the engine CLI's lowest level logged: `debug`, `info`, `warn` or `error` | `info` |
+| `LOG_FORMAT` | `engine/src/node/log.ts`, `text`, or `json` for one JSON object per line | `text` |
 | `PRIVATE_NAMES_ENV` | `scripts/private-names.ts`, which env file to read the names from | first of `apps/web/.env.local`, `web/.env.local`, `.env.local` |
 
 Next inlines `NEXT_PUBLIC_` values at build time, so change them before `pnpm build` or `docker compose build`.
