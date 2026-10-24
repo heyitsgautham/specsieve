@@ -1,7 +1,7 @@
 # Validation
 
-Run everything with `pnpm lint && pnpm typecheck && pnpm test && pnpm build`.
-CI runs the same steps on every push.
+Run everything with `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:coverage && pnpm build`.
+CI runs the same steps on every push, plus `pnpm audit`, a gitleaks secret scan and a Docker image build.
 
 | Check | Where | What it proves |
 |---|---|---|
@@ -10,6 +10,10 @@ CI runs the same steps on every push.
 | Solver cases | `engine/test/solve.test.ts` | Fe 550D passes on 14.5 exactly, Fe 500S stays "not guaranteed" on the ratio cap and fails overstrength at 650, one gap closes per fix, the final clause does not depend on fix order |
 | Story numbers | `engine/test/story.test.ts` | The hero numbers in `stats.json`, and that `stats.json` matches a fresh derive within a float tolerance |
 | Match file | `engine/test/match.test.ts` | IS 1786 ranks as the product with the citation stripped from the query, the Hindi site reads as a school, unrelated inputs land in "not in our catalogue" |
+| Rule checks and fixes | `engine/test/checks.test.ts`, `fixes.test.ts` | Every IS 13920 check for every admitted grade, `chooseGrade`, how fixes are built for other clauses, and how applied fixes merge into tracked changes |
+| Scene directors | `web/test/scenes.test.ts`, `story.test.ts` | What each film scene shows by a given second, and the story numbers `summary()` reports for the recorder |
+| Health route | `web/test/health.test.ts` | `GET /api/health` answers 200 with the catalogue size |
+| Grade strip | `web/test/grade-strip.test.tsx` | Eight columns before the fix pass, the Fe 700 worst case, and Fe 500D as the one grade left after it |
 
 ## Matching, measured
 

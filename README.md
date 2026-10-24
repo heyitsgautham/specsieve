@@ -21,30 +21,117 @@ The tender clause is a sample we wrote.
 Standard numbers, titles, table values and clause limits come from published documents, each cited with a checked-on date in [docs/sources.md](docs/sources.md).
 Every number above comes from [data/derived/stats.json](data/derived/stats.json), which the engine writes.
 
-## Run it
+## Requirements
+
+| Tool | Version | Why |
+|---|---|---|
+| Node.js | 22.18 or newer, CI uses 24 | `package.json` engines |
+| pnpm | 10.26.2 | Pinned in `packageManager`, `corepack enable` installs it |
+| Docker | Optional | Only for the container run below |
+
+## Install
 
 ```sh
-pnpm install
-pnpm engine build      # embeds, matches and writes data/derived
-pnpm dev               # http://localhost:3108
+corepack enable
+pnpm install --frozen-lockfile
 ```
 
-`pnpm engine build` fetches a 118 MB quantized embedding model into `data/local/` on first run.
-The derived files are committed, so `pnpm dev` works without it.
-Rank the catalogue for any text with `pnpm engine match "steel rods for RCC columns"`.
+The install pulls `onnxruntime-node` for the engine's embedding step.
+Set `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` to skip its CUDA download, as CI does.
 
-## Inside
+## Run
+
+```sh
+pnpm dev               # the workspace on http://localhost:3108
+```
+
+The derived files in `data/derived/` are committed, so the app runs without the embedding model.
+To rebuild them, run the engine.
+
+```sh
+pnpm engine derive                                 # parse, walk and solve again from data/derived/match.json
+pnpm engine build                                  # embed and match too, then derive
+pnpm engine match "steel rods for RCC columns"     # rank the catalogue for any text
+```
+
+`pnpm engine build` and `pnpm engine match` fetch a 118 MB quantized embedding model into `data/local/` on first run.
+`pnpm engine derive` needs no model and reproduces the committed files byte for byte.
+
+For a production server, run `pnpm build`, then `pnpm start`.
+The build fetches the four Google fonts in `web/app/layout.tsx`, so it needs network access.
+`GET /api/health` answers `{"status":"ok","standards":17}` while the server is up.
+
+### With Docker
+
+```sh
+docker compose up --build
+```
+
+Compose builds the image from the `Dockerfile` and serves the app on http://localhost:3108.
+The image's health check polls `/api/health`.
+CI builds the image and waits for that endpoint on every push.
+
+## Test
+
+```sh
+pnpm test              # every vitest suite, engine and web, from the root
+pnpm test:coverage     # the same with V8 coverage and its thresholds
+```
+
+Coverage covers `engine/src/core`, `web/lib` and the API routes, and fails under 90 % of lines, functions and statements or 75 % of branches.
+[docs/validation.md](docs/validation.md) lists what each suite proves.
+
+The checks CI runs on every push and pull request are these.
+
+```sh
+pnpm audit --audit-level=high
+pnpm lint
+pnpm format:check
+pnpm typecheck
+pnpm test:coverage
+pnpm build
+```
+
+CI also scans the history for secrets with gitleaks and builds the Docker image.
+
+## Environment variables
+
+Every variable is optional.
+Copy [.env.example](.env.example) to `web/.env.local` for `pnpm dev`, or to `.env` for `docker compose`.
+
+| Variable | Read by | Default |
+|---|---|---|
+| `NEXT_PUBLIC_PRODUCT` | `web/lib/brand.ts`, the product name on screen | `SpecSieve` |
+| `NEXT_PUBLIC_PS` | `web/lib/brand.ts`, a problem statement ID before the org name | empty |
+| `NEXT_PUBLIC_EVENT` | `web/lib/brand.ts`, a short event label | empty |
+| `NEXT_PUBLIC_TAGLINE` | `web/lib/brand.ts`, the title card's second line | `See what your spec lets through.` |
+| `PRIVATE_TERMS` | `scripts/private-names.ts`, extra terms kept out of commits, split on `\|` | empty |
+| `PUBLIC_ENV_KEYS` | `scripts/private-names.ts`, `NEXT_PUBLIC_` keys allowed in commits | `NEXT_PUBLIC_PRODUCT,NEXT_PUBLIC_TAGLINE` |
+| `PRIVATE_NAMES_ENV` | `scripts/private-names.ts`, which env file to read the names from | first of `apps/web/.env.local`, `web/.env.local`, `.env.local` |
+
+Next inlines `NEXT_PUBLIC_` values at build time, so change them before `pnpm build` or `docker compose build`.
+
+## Architecture
 
 ```
 engine/        TypeScript package, the single source of every number
   src/core/    browser-safe parser, site walk, solver, fixes, allied table
   src/node/    embeddings, story numbers, CLI
-  test/        one test per IS 1786 Table 3 entry, parser, solver, pinned story numbers
+  test/        one test per IS 1786 Table 3 entry, parser, solver, fixes, checks, pinned story numbers
 web/           Next.js app, the workspace and the film mode the demo video records
+  app/api/     the health route
+  lib/         the app's view of the engine, scene directors, brand names
+  test/        lib, the health route, and GradeStrip rendered to static markup
 data/          typed standards, tables, the steel QCO, the sample, and derived JSON
+scripts/       model download and the private-names guard
 recording/     storyboard and the frame-stepped recorder
 docs/          how it works, sources, limits
 ```
+
+The engine computes, the web app renders.
+`pnpm engine build` writes `data/derived/*.json` in Node, and the browser imports `engine/src/core` and runs the solver live as fixes apply.
+ESLint blocks any import of `engine/src/node` from the browser bundle.
+[docs/architecture.md](docs/architecture.md) has the data flow.
 
 ## Docs
 
@@ -54,6 +141,7 @@ docs/          how it works, sources, limits
 - [Sources](docs/sources.md)
 - [Validation](docs/validation.md)
 - [Limits and honesty](docs/limits.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## Credits
 
