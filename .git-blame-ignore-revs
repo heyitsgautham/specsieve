@@ -1,0 +1,3 @@
+# Pure formatting commits, skipped by `git blame --ignore-revs-file .git-blame-ignore-revs`
+# style(repo): format the codebase with prettier
+de3475534207278478833cf6c70b2c185bcfe94e

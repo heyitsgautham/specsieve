@@ -26,6 +26,8 @@ jobs:
         run: pnpm audit --audit-level=high
       - name: Lint
         run: pnpm lint
+      - name: Format check
+        run: pnpm format:check
       - name: Typecheck
         run: pnpm typecheck
       - name: Test with coverage (vitest)
