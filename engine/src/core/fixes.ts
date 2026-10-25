@@ -1,7 +1,7 @@
 // Builds the six tracked changes for a clause, each from data and each citing its clause,
 // and applies any subset of them as tracked changes over the original text.
-import type { Fix, Grade } from "../types";
-import { chooseGrade } from "./checks";
+import type { Fix, Grade, SourceRef } from "../types";
+import { admittedBy, agtFloor, chooseGrade } from "./checks";
 import { QCO, gradeRow, rule, standard } from "./data";
 import { parseClause, span } from "./parse";
 
@@ -9,6 +9,12 @@ export const FIX_ORDER = ["fix-edition", "fix-grade", "fix-ratio", "fix-overstre
 
 const IS13920 = standard("IS 13920");
 const AMD2 = IS13920.amendments.find((a) => a.no === 2);
+
+/** Table 3 row (v) and its footnote 2, which leave the Agt test to the purchaser. */
+export function agtCite(grade: Grade): SourceRef {
+  const src = gradeRow(grade).source;
+  return { ...src, label: `${src.label}, row (v) and footnote 2` };
+}
 
 export interface FixPlan {
   fixes: Fix[];
@@ -75,18 +81,23 @@ export function buildFixes(clauseText: string): FixPlan {
       label: "IS 13920 5.3.2",
       cite: rule("overstrength-cap").source,
     });
-    const agt = gradeRow(grade).agtMin;
-    if (agt !== null) {
-      fixes.push({
-        id: "fix-agt",
-        gapId: "agt-test",
-        op: "insert",
-        at: { start: insertAt.start, end: insertAt.start },
-        text: ` Total elongation at maximum force at least ${agt} percent, to be tested.`,
-        label: "IS 1786 Table 3",
-        cite: gradeRow(grade).source,
-      });
-    }
+  }
+
+  // The solver sees two admitted sets, the clause as written and the one grade the grade fix leaves.
+  // The Agt test asks for the lowest minimum across both, so the fix exists whenever the agt-test
+  // gap can open, with or without the grade fix.
+  const written = p.gradePhrase ? admittedBy(p.gradePhrase.base, p.gradePhrase.orHigher) : [];
+  const agt = agtFloor(grade ? [...written, grade] : written);
+  if (insertAt && agt) {
+    fixes.push({
+      id: "fix-agt",
+      gapId: "agt-test",
+      op: "insert",
+      at: { start: insertAt.start, end: insertAt.start },
+      text: ` Total elongation at maximum force at least ${agt.value} percent, to be tested.`,
+      label: "IS 1786 Table 3",
+      cite: agtCite(agt.grade),
+    });
   }
 
   const ms = span(p.spans, "make");

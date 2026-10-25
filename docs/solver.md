@@ -45,7 +45,7 @@ On the sample clause, Fe 600, 650 and 700 each fail three, so Fe 700 is the wors
 | Grade | An admitted grade fails elongation or the grade list | Name the grade at the same design strength that meets both, with a ratio floor under the cap, which is Fe 500D |
 | Ratio | An admitted grade is not held to 1.15 to 1.25 | Write the range into the clause |
 | Overstrength | Nothing caps the actual proof stress | Cap it at 500 × 1.20 = 600 N/mm2 |
-| Ductility test | IS 1786 tests Agt only when the purchaser asks | Ask for at least 5 percent, to be tested |
+| Ductility test | An admitted grade has an Agt minimum in IS 1786 Table 3 row (v), and the clause asks for no test, which footnote 2 leaves to the purchaser. Only the D and S grades have one, so a clause for Fe 415 alone has no such gap | Ask for the lowest minimum among the grades the clause admits and the grade the grade fix names, 5 percent on the sample, to be tested |
 | Certification | The clause names no mark | Ask for the BIS Standard Mark under a licence covering the grade, per S.O. 3716(E) |
 
 Each fix is a tracked change with a citation chip.

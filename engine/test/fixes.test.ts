@@ -1,7 +1,7 @@
 // The fix pass on clauses other than the sample: what each fix replaces or inserts, when a fix is
 // left out, and how applyFixes lays fixes over the text as tracked changes.
 import { describe, expect, it } from "vitest";
-import { FIX_ORDER, applyFixes, buildFixes, solve } from "../src/core";
+import { FIX_ORDER, SAMPLE, agtFloor, applyFixes, buildFixes, solve } from "../src/core";
 import type { Fix } from "../src/types";
 
 const FE415 = "5.1 Steel. TMT bars, Fe 415, 8 mm to 32 mm dia, conforming to IS 1786:1985, of reputed make.";
@@ -124,8 +124,8 @@ describe("applyFixes", () => {
 describe("the fix pass on a Fe 415 clause", () => {
   const input = { clauseText: FE415, useCodeApplies: true };
 
-  it("starts with five gaps, the grade itself already meeting IS 13920", () => {
-    expect(solve([], input).gaps.map((g) => g.id)).toEqual(["edition", "ratio", "overstrength", "agt-test", "certification"]);
+  it("starts with four gaps and no Agt gap, since Table 3 sets no Agt minimum for Fe 415", () => {
+    expect(solve([], input).gaps.map((g) => g.id)).toEqual(["edition", "ratio", "overstrength", "certification"]);
   });
 
   it("re-reads the fixed clause as Fe 415 alone, meeting every check", () => {
@@ -137,5 +137,56 @@ describe("the fix pass on a Fe 415 clause", () => {
     expect(s.requirements.proofStressCap).toBe(498);
     expect(s.requirements.tsYsRange).toEqual([1.15, 1.25]);
     expect(s.checks.every((c) => c.status === "meets")).toBe(true);
+  });
+});
+
+describe("the Agt test", () => {
+  const FE415_UP = "5.1 Steel. TMT bars, Fe 415 or higher, conforming to IS 1786:2008, with the BIS Standard Mark.";
+  const FE415D = "5.1 Steel. TMT bars, Fe 415D, conforming to IS 1786:2008.";
+  const useCode = (clauseText: string) => ({ clauseText, useCodeApplies: true });
+
+  it("takes the lowest Table 3 row (v) minimum among the grades, and skips grades with a dash", () => {
+    expect(agtFloor(["Fe 415", "Fe 500", "Fe 700"])).toBeNull();
+    expect(agtFloor(["Fe 500S", "Fe 550D", "Fe 415D"])).toEqual({ value: 5, grade: "Fe 550D" });
+    expect(agtFloor(["Fe 500S"])).toEqual({ value: 8, grade: "Fe 500S" });
+    expect(agtFloor([])).toBeNull();
+  });
+
+  it("opens the gap and offers the fix when the clause admits a D grade, even though the base grade has no minimum", () => {
+    const gap = solve([], useCode(FE415_UP)).gaps.find((g) => g.id === "agt-test")!;
+    expect(gap.detail).toBe(
+      "IS 1786 Table 3 row (v) sets a 5 % minimum elongation at maximum force for Fe 415D, and footnote 2 tests it only on request. This clause asks for no test.",
+    );
+    expect(gap.cite.label).toContain("row (v) and footnote 2");
+    expect(buildFixes(FE415_UP).fixes.find((f) => f.id === "fix-agt")!.text).toBe(" Total elongation at maximum force at least 5 percent, to be tested.");
+  });
+
+  it("asks for the grade fix's 5 percent on a Fe 500S clause, below the 8 percent of Fe 500S, so the test fits either clause", () => {
+    const s = "5.1 Steel. TMT bars, Fe 500S, conforming to IS 1786:2008.";
+    expect(buildFixes(s).grade).toBe("Fe 500D");
+    expect(buildFixes(s).fixes.find((f) => f.id === "fix-agt")!.text).toContain("at least 5 percent");
+  });
+
+  it("offers the fix when only the grade fix brings in a D grade", () => {
+    expect(buildFixes(NO_MAKE).grade).toBe("Fe 500D");
+    expect(solve([], useCode(NO_MAKE)).gaps.map((g) => g.id)).not.toContain("agt-test");
+    expect(solve(["fix-grade"], useCode(NO_MAKE)).gaps.map((g) => g.id)).toContain("agt-test");
+    expect(buildFixes(NO_MAKE).fixes.find((f) => f.id === "fix-agt")!.text).toContain("at least 5 percent");
+  });
+
+  it("closes the gap once the clause asks for the test", () => {
+    expect(solve([], useCode(FE415D)).gaps.map((g) => g.id)).toContain("agt-test");
+    expect(solve(["fix-agt"], useCode(FE415D)).gaps.map((g) => g.id)).not.toContain("agt-test");
+  });
+
+  it.each([
+    ["the sample clause", SAMPLE.clauseText],
+    ["a Fe 415 clause", FE415],
+    ["a Fe 415 or higher clause", FE415_UP],
+    ["a Fe 415D clause", FE415D],
+    ["a clause with no make phrase", NO_MAKE],
+  ])("leaves no gap open on %s once every fix is applied", (_, clauseText) => {
+    const input = useCode(clauseText);
+    expect(solve([...FIX_ORDER], input).gaps).toEqual([]);
   });
 });

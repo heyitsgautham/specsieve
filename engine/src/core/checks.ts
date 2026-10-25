@@ -14,6 +14,20 @@ export function admittedBy(base: Grade, orHigher: boolean): Grade[] {
 
 const fmt = (v: number, digits: number) => v.toFixed(digits);
 
+/**
+ * The lowest total elongation at maximum force Table 3 row (v) sets among these grades, and the
+ * grade that sets it. Grades with a dash in that row have no minimum and add nothing, so this is
+ * null when none of them has one.
+ */
+export function agtFloor(grades: readonly Grade[]): { value: number; grade: Grade } | null {
+  let best: { value: number; grade: Grade } | null = null;
+  for (const g of grades) {
+    const v = gradeRow(g).agtMin;
+    if (v !== null && (best === null || v < best.value)) best = { value: v, grade: g };
+  }
+  return best;
+}
+
 export function checkGrade(row: GradeRow, id: RuleId, req: ClauseRequirements): Check {
   const r = rule(id);
   const out = (status: CheckStatus, guaranteed: number | null, required: string): Check => ({

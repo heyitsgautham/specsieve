@@ -2,9 +2,9 @@
 // admits, checks each against the use code, names the worst case and lists the open gaps.
 // Pure and synchronous, so the browser runs it live and the story module runs it at build time.
 import type { Check, ClauseRequirements, Gap, Grade, RuleId, SolverState } from "../types";
-import { admittedBy, checkAll } from "./checks";
+import { admittedBy, agtFloor, checkAll } from "./checks";
 import { QCO, gradeRow, rule, standard } from "./data";
-import { applyFixes, buildFixes, type Segment } from "./fixes";
+import { agtCite, applyFixes, buildFixes, type Segment } from "./fixes";
 import { parseClause, readRequirements } from "./parse";
 
 export interface SolveInput {
@@ -90,12 +90,15 @@ export function solve(applied: readonly string[], input: SolveInput): SolveResul
       });
     }
   }
-  if (req && admitted.some((g) => (gradeRow(g).agtMin === null || gradeRow(g).agtOnlyIfPurchaserAsks) && req.agtTested === null)) {
+  // Table 3 row (v) sets an Agt minimum only for the D and S grades, and footnote 2 tests it only
+  // when the purchaser asks. A clause that admits one of them and asks for no test leaves it open.
+  const agt = agtFloor(admitted);
+  if (req && agt && req.agtTested === null) {
     gaps.push({
       id: "agt-test",
       title: "Ductility test",
-      detail: "IS 1786 tests total elongation at maximum force only when the purchaser asks, and this clause does not ask.",
-      cite: gradeRow("Fe 500D").source,
+      detail: `IS 1786 Table 3 row (v) sets a ${agt.value} % minimum elongation at maximum force for ${agt.grade}, and footnote 2 tests it only on request. This clause asks for no test.`,
+      cite: agtCite(agt.grade),
     });
   }
   if (req && !req.standardMark) {
