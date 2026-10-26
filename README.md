@@ -65,12 +65,16 @@ To rebuild them, run the engine.
 pnpm engine derive                                 # parse, walk and solve again from data/derived/match.json
 pnpm engine build                                  # embed and match too, then derive
 pnpm engine match "steel rods for RCC columns"     # rank the catalogue for any text
+pnpm engine check --city Chennai --use school "TMT bars Fe 500 grade or higher, conforming to IS 1786:1985."
+                                                   # check any clause, the same check POST /api/check runs
 ```
 
 `pnpm engine build` and `pnpm engine match` fetch a 118 MB quantized embedding model into `data/local/` on first run.
 `pnpm engine derive` needs no model and reproduces the committed files byte for byte.
 The CLI prints results to stdout and logs progress and errors to stderr.
 It exits 0 when done, 1 on a failure and 2 on bad usage, and it checks `data/samples/probes.json` before embedding anything.
+`pnpm engine check` takes `--city` or `--zone`, `--use` with a label id, `--apply all` or a comma-separated list of fix ids, and `--json` for the full result.
+It needs no model, and it exits 1 when the engine refuses the clause, such as text with no grade and no cited standard.
 
 For a production server, run `pnpm build`, then `pnpm start`.
 The build fetches the four Google fonts in `web/app/layout.tsx`, so it needs network access.

@@ -12,6 +12,7 @@
     "build": "tsx src/node/cli.ts build",
     "match": "tsx src/node/cli.ts match",
     "derive": "tsx src/node/cli.ts derive",
+    "check": "tsx src/node/cli.ts check",
     "fetch-model": "tsx ../scripts/fetch-model.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

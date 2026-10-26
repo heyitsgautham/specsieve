@@ -31,3 +31,52 @@ describe("main", () => {
     expect(r.err[0]).toContain("match needs the text to rank");
   });
 });
+
+describe("check", () => {
+  const clause = "TMT bars Fe 500 grade or higher, conforming to IS 1786:1985, of approved make.";
+
+  it("prints the admitted grades, the worst case and every gap for a site", async () => {
+    const r = await run(["check", "--city", "Chennai", "--use", "school", clause]);
+    expect(r.code).toBe(0);
+    expect(r.out[0]).toBe("site       Chennai, Zone III, school, IS 13920 applies");
+    expect(r.out[1]).toBe("admits     Fe 500, Fe 500D, Fe 500S, Fe 550, Fe 550D, Fe 600, Fe 650, Fe 700");
+    expect(r.out[2]).toBe("worst case Fe 700, 10 % elongation, fails elongation-min, grade-list, ts-ys-min");
+    expect(r.out[3]).toBe("gaps       6");
+    expect(r.out.at(-1)).toBe("fixes      fix-edition, fix-grade, fix-ratio, fix-overstrength, fix-agt, fix-certification");
+  });
+
+  it("applies every fix with --apply all and prints the finished clause", async () => {
+    const r = await run(["check", "--zone", "IV", "--use", "hospital", "--apply", "all", clause]);
+    expect(r.code).toBe(0);
+    expect(r.out).toContain("admits     Fe 500D");
+    expect(r.out).toContain("gaps       0");
+    expect(r.out.at(-1)).toMatch(/^clause {5}High strength deformed steel bars, grade Fe 500D, conforming to IS 1786:2008 with Amendments 1 to 4\./);
+  });
+
+  it("prints the whole result as JSON with --json", async () => {
+    const r = await run(["check", "--json", "--apply", "fix-edition", clause]);
+    const json = JSON.parse(r.out.join("\n"));
+    expect(json.applied).toEqual(["fix-edition"]);
+    expect(json.site.useCodeApplies).toBe(false);
+  });
+
+  it("exits 2 on bad usage, before checking anything", async () => {
+    for (const argv of [
+      ["check"],
+      ["check", "--use", "stadium", clause],
+      ["check", "--zone", "VI", clause],
+      ["check", "--city", "Pune", "--zone", "III", clause],
+      ["check", "--colour", clause],
+    ]) {
+      const r = await run(argv);
+      expect(r.code, argv.join(" ")).toBe(2);
+      expect(r.out).toEqual([]);
+    }
+  });
+
+  it("exits 1 when the engine refuses the clause, with its reason", async () => {
+    const r = await run(["check", "Office chairs with armrests"]);
+    expect(r.code).toBe(1);
+    expect(r.err[0]).toContain("error=not_a_steel_clause");
+  });
+});

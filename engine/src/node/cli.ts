@@ -1,6 +1,7 @@
 // pnpm engine build              embed and match, then derive analysis, allied and stats
 // pnpm engine derive             derive only, from the match.json already on disk
 // pnpm engine match "<text>"     rank the catalogue for any text, in any language the model knows
+// pnpm engine check "<clause>"   check a clause, see check-command.ts for the options
 //
 // Results go to stdout. Progress and errors go to stderr through log.ts.
 // Exit codes: 0 done, 1 failed, 2 bad usage.
@@ -10,10 +11,11 @@ import { pathToFileURL } from "node:url";
 import { createLogger, type Logger } from "./log";
 import { derive, writeMatch } from "./story";
 import { MODEL, THRESHOLD, matchAll, matchOne } from "./match";
+import { checkCommand } from "./check-command";
 import { ROOT } from "./paths";
 import { parseProbes } from "./probes";
 
-export const USAGE = 'usage: pnpm engine build | derive | match "<text>"';
+export const USAGE = 'usage: pnpm engine build | derive | match "<text>" | check "<clause>"';
 
 export interface Io {
   out: (line: string) => void;
@@ -58,6 +60,7 @@ export async function main(argv: string[], io: Io): Promise<number> {
     for (const h of r.hits) io.out(`  ${h.similarity.toFixed(3)}  ${h.role.padEnd(10)} ${h.id}:${h.year}  ${h.title}`);
     return 0;
   }
+  if (cmd === "check") return checkCommand(rest, io);
   io.log.error(cmd ? `unknown command "${cmd}"` : "no command given", { usage: USAGE });
   return 2;
 }

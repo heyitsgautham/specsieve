@@ -49,7 +49,7 @@ export function checkClause(req: CheckInput): CheckResult | CheckError {
     return {
       status: 422,
       error: "not_a_steel_clause",
-      message: 'Found neither a grade such as "Fe 500" nor a cited standard such as "IS 1786:2008" in clauseText.',
+      message: 'Found neither a grade such as "Fe 500" nor a cited standard such as "IS 1786:2008" in the clause text.',
     };
   }
 
