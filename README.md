@@ -61,7 +61,7 @@ It exits 0 when done, 1 on a failure and 2 on bad usage, and it checks `data/sam
 
 For a production server, run `pnpm build`, then `pnpm start`.
 The build fetches the four Google fonts in `web/app/layout.tsx`, so it needs network access.
-`GET /api/health` answers `{"status":"ok","standards":17}` while the server is up.
+`GET /api/health` answers `{"status":"ok","standards":17}` while the server is up, and the [API](#api) section lists every route.
 The server logs one JSON line per API request to stdout through pino, with a request id, the route, the status and the duration in milliseconds.
 Every API response carries that id in `x-request-id`, and a caller's own `x-request-id` is kept when it is 8 to 128 safe characters.
 
@@ -74,6 +74,47 @@ docker compose up --build
 Compose builds the image from the `Dockerfile` and serves the app on http://localhost:3108.
 The image's health check polls `/api/health`.
 CI builds the image and waits for that endpoint on every push.
+
+## API
+
+The server answers two JSON routes.
+Both log one line per request and return an `x-request-id` header.
+
+| Route | Answers |
+|---|---|
+| `GET /api/health` | 200 and `{"status":"ok","standards":17}` while the derived data is present, 503 and `degraded` when it is not |
+| `POST /api/check` | The grades a clause admits, the worst case, every check, the open gaps and the fixes that close them |
+
+`POST /api/check` runs the same engine the workspace runs, on any clause.
+
+```sh
+curl -s -X POST http://localhost:3108/api/check \
+  -H 'content-type: application/json' \
+  -d '{"clauseText":"TMT bars Fe 500 grade or higher, 8 mm to 25 mm dia, conforming to IS 1786:1985, of approved make.","site":{"city":"Chennai","use":"school"}}'
+```
+
+That clause admits 8 grades, names Fe 700 as the worst case, opens 6 gaps and offers 6 fixes.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `clauseText` | string, 1 to 4000 characters | The tender clause |
+| `site.city` | string, optional | A town from IS 1893 (Part 1) Annex E, in English, an old English name or Hindi. Sets the zone |
+| `site.zone` | `II`, `III`, `IV` or `V`, optional | The seismic zone, for a town the table lacks. Send it or `site.city`, not both |
+| `site.use` | a label id, optional | `school`, `hospital`, `housing`, `office`, `bridge`, `warehouse`, `tank` or `road`, from `data/tables/use-labels.json` |
+| `applied` | fix ids, optional | Fixes to apply before solving, such as `["fix-grade"]`. The solver applies them in its own order |
+
+IS 13920 checks run only when the zone is III to V and the use is an RC building, as IS 13920 cl 1.1.1 says.
+The use comes as a label id because matching free text to a use needs the embedding model, which runs only at build time.
+
+| Status | `error` | When |
+|---|---|---|
+| 400 | `invalid_json`, `invalid_request` | The body is not JSON or does not match the fields above. `issues` lists each field and what is wrong |
+| 413 | `body_too_large` | The body is over 16 KB |
+| 415 | `unsupported_media_type` | The content type is not `application/json` |
+| 422 | `not_a_steel_clause` | The clause has neither a grade such as `Fe 500` nor a cited standard such as `IS 1786:2008` |
+| 422 | `unknown_city` | `site.city` is not in the zone table |
+| 422 | `fix_not_available` | `applied` names a fix this clause does not have |
+| 500 | `internal` | The server failed. The body carries the request id to find the log line |
 
 ## Test
 
@@ -125,8 +166,8 @@ engine/        TypeScript package, the single source of every number
   src/node/    embeddings, story numbers, CLI
   test/        one test per IS 1786 Table 3 entry, parser, solver, fixes, checks, pinned story numbers
 web/           Next.js app, the workspace and the film mode the demo video records
-  app/api/     the health route
-  lib/server/  pino logging and the request wrapper every route uses
+  app/api/     the health and check routes
+  lib/server/  pino logging, the request wrapper every route uses, and the check request schema
   lib/         the app's view of the engine, scene directors, brand names
   test/        lib, the health route, and GradeStrip rendered to static markup
 data/          typed standards, tables, the steel QCO, the sample, and derived JSON

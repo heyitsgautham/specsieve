@@ -1,12 +1,14 @@
 # Architecture
 
-One TypeScript codebase, no backend.
+One TypeScript codebase, with no database and no backend service of its own.
+The Next.js server renders the workspace and answers two JSON routes, `/api/health` and `/api/check`.
 
 | Part | Runs in | Does |
 |---|---|---|
 | `engine/src/core` | Browser and Node | Parses the clause, walks from the site to the codes, checks every admitted grade, builds and applies fixes, builds the allied table |
 | `engine/src/node` | Node only | Embeds the catalogue and the inputs, writes `data/derived/*.json`, prints story numbers |
 | `web/` | Browser | The workspace, which runs the solver live as fixes apply or get rejected |
+| `web/app/api`, `web/lib/server` | Node, in the Next.js server | `POST /api/check` parses a request with zod and runs `engine/src/core` on it, and every route logs JSON through pino |
 | `recording/` | Node with Playwright | Drives the app on a fake clock and writes the demo video |
 
 ## Data flow

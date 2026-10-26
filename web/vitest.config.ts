@@ -6,5 +6,6 @@ import { defineConfig } from "vitest/config";
 // static markup with react-dom/server, so it runs in Node without a DOM.
 export default defineConfig({
   resolve: { alias: { "@": path.dirname(fileURLToPath(import.meta.url)) } },
-  test: { include: ["test/**/*.test.{ts,tsx}"], environment: "node" },
+  // Route tests log through the real logger; keep the run's output to failures.
+  test: { include: ["test/**/*.test.{ts,tsx}"], environment: "node", env: { LOG_LEVEL: "error" } },
 });
