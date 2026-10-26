@@ -14,7 +14,8 @@ CI runs the same steps on every push, plus `pnpm audit`, a gitleaks secret scan 
 | Match file | `engine/test/match.test.ts` | IS 1786 ranks as the product with the citation stripped from the query, the Hindi site reads as a school, unrelated inputs land in "not in our catalogue" |
 | Rule checks and fixes | `engine/test/checks.test.ts`, `fixes.test.ts` | Every IS 13920 check for every admitted grade, `chooseGrade`, how fixes are built for other clauses, and how applied fixes merge into tracked changes |
 | Scene directors | `web/test/scenes.test.ts`, `story.test.ts` | What each film scene shows by a given second, and the story numbers `summary()` reports for the recorder |
-| Health route | `web/test/health.test.ts` | `GET /api/health` answers 200 with the catalogue size |
+| Health route | `web/test/health.test.ts` | `GET /api/health` answers 200 with the catalogue size and a request id |
+| Server logging | `web/test/log.test.ts`, `http.test.ts` | One JSON line per request with level, status and duration, 4xx at warn and 5xx at error, a thrown handler answers a JSON 500 that leaks no message, and a caller's request id is kept only when it is safe |
 | Grade strip | `web/test/grade-strip.test.tsx` | Eight columns before the fix pass, the Fe 700 worst case, and Fe 500D as the one grade left after it |
 
 ## Matching, measured

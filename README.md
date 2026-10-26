@@ -62,6 +62,8 @@ It exits 0 when done, 1 on a failure and 2 on bad usage, and it checks `data/sam
 For a production server, run `pnpm build`, then `pnpm start`.
 The build fetches the four Google fonts in `web/app/layout.tsx`, so it needs network access.
 `GET /api/health` answers `{"status":"ok","standards":17}` while the server is up.
+The server logs one JSON line per API request to stdout through pino, with a request id, the route, the status and the duration in milliseconds.
+Every API response carries that id in `x-request-id`, and a caller's own `x-request-id` is kept when it is 8 to 128 safe characters.
 
 ### With Docker
 
@@ -109,8 +111,8 @@ Copy [.env.example](.env.example) to `web/.env.local` for `pnpm dev`, or to `.en
 | `NEXT_PUBLIC_TAGLINE` | `web/lib/brand.ts`, the title card's second line | `See what your spec lets through.` |
 | `PRIVATE_TERMS` | `scripts/private-names.ts`, extra terms kept out of commits, split on `\|` | empty |
 | `PUBLIC_ENV_KEYS` | `scripts/private-names.ts`, `NEXT_PUBLIC_` keys allowed in commits | `NEXT_PUBLIC_PRODUCT,NEXT_PUBLIC_TAGLINE` |
-| `LOG_LEVEL` | `engine/src/node/log.ts`, the engine CLI's lowest level logged: `debug`, `info`, `warn` or `error` | `info` |
-| `LOG_FORMAT` | `engine/src/node/log.ts`, `text`, or `json` for one JSON object per line | `text` |
+| `LOG_LEVEL` | `engine/src/node/log.ts` and `web/lib/server/log.ts`, the lowest level logged: `debug`, `info`, `warn` or `error` | `info` |
+| `LOG_FORMAT` | `engine/src/node/log.ts`, the engine CLI's `text`, or `json` for one JSON object per line. The web server always logs JSON | `text` |
 | `PRIVATE_NAMES_ENV` | `scripts/private-names.ts`, which env file to read the names from | first of `apps/web/.env.local`, `web/.env.local`, `.env.local` |
 
 Next inlines `NEXT_PUBLIC_` values at build time, so change them before `pnpm build` or `docker compose build`.
@@ -124,6 +126,7 @@ engine/        TypeScript package, the single source of every number
   test/        one test per IS 1786 Table 3 entry, parser, solver, fixes, checks, pinned story numbers
 web/           Next.js app, the workspace and the film mode the demo video records
   app/api/     the health route
+  lib/server/  pino logging and the request wrapper every route uses
   lib/         the app's view of the engine, scene directors, brand names
   test/        lib, the health route, and GradeStrip rendered to static markup
 data/          typed standards, tables, the steel QCO, the sample, and derived JSON
