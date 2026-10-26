@@ -15,6 +15,7 @@ CI runs the same steps on every push, plus `pnpm audit`, a gitleaks secret scan 
 | Rule checks and fixes | `engine/test/checks.test.ts`, `fixes.test.ts` | Every IS 13920 check for every admitted grade, `chooseGrade`, how fixes are built for other clauses, and how applied fixes merge into tracked changes |
 | Scene directors | `web/test/scenes.test.ts`, `story.test.ts` | What each film scene shows by a given second, and the story numbers `summary()` reports for the recorder |
 | Check route | `web/test/check.test.ts` | `POST /api/check` gives the workspace's numbers on the sample, closes every gap with every fix, reads Hindi city names, skips IS 13920 for a warehouse or Zone II, and answers 400, 413, 415 or 422 with the field or reason for each bad request |
+| Metrics | `web/test/metrics.test.ts` | Each answered request counts under its route, method and status, latency lands in the right buckets, a thrown handler counts as a 500, process metrics are exposed, and the registry stays one across module reloads |
 | Health route | `web/test/health.test.ts` | `GET /api/health` answers 200 with the catalogue size and a request id |
 | Server logging | `web/test/log.test.ts`, `http.test.ts` | One JSON line per request with level, status and duration, 4xx at warn and 5xx at error, a thrown handler answers a JSON 500 that leaks no message, and a caller's request id is kept only when it is safe |
 | Grade strip | `web/test/grade-strip.test.tsx` | Eight columns before the fix pass, the Fe 700 worst case, and Fe 500D as the one grade left after it |

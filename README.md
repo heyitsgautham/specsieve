@@ -77,13 +77,14 @@ CI builds the image and waits for that endpoint on every push.
 
 ## API
 
-The server answers two JSON routes.
-Both log one line per request and return an `x-request-id` header.
+The server answers three API routes.
+Each logs one line per request, counts it in the metrics and returns an `x-request-id` header.
 
 | Route | Answers |
 |---|---|
 | `GET /api/health` | 200 and `{"status":"ok","standards":17}` while the derived data is present, 503 and `degraded` when it is not |
 | `POST /api/check` | The grades a clause admits, the worst case, every check, the open gaps and the fixes that close them |
+| `GET /api/metrics` | Prometheus text: `http_requests_total` and `http_request_duration_seconds` by route, method and status, plus Node's process metrics |
 
 `POST /api/check` runs the same engine the workspace runs, on any clause.
 
@@ -166,8 +167,8 @@ engine/        TypeScript package, the single source of every number
   src/node/    embeddings, story numbers, CLI
   test/        one test per IS 1786 Table 3 entry, parser, solver, fixes, checks, pinned story numbers
 web/           Next.js app, the workspace and the film mode the demo video records
-  app/api/     the health and check routes
-  lib/server/  pino logging, the request wrapper every route uses, and the check request schema
+  app/api/     the health, check and metrics routes
+  lib/server/  pino logging, Prometheus metrics, the request wrapper every route uses, the check schema
   lib/         the app's view of the engine, scene directors, brand names
   test/        lib, the health route, and GradeStrip rendered to static markup
 data/          typed standards, tables, the steel QCO, the sample, and derived JSON
