@@ -2,18 +2,19 @@
 // number from these files, so derived.ts parses them at load: a file left stale by a change to
 // the types fails on import, in the tests and in the build, instead of showing "undefined" on
 // screen. Keys follow the order story.ts and match.ts write them in.
-import { z } from "zod";
-import { grade, sourceRef, zone } from "./schemas";
+import { z } from "zod/mini";
+import { grade, nonEmpty, sourceRef, zone } from "./schemas";
 
-const finite = z.number().refine(Number.isFinite, "expected a finite number");
-const year = z.int().min(1900).max(2100);
+// zod 4 numbers already reject NaN and Infinity.
+const finite = z.number();
+const year = z.int().check(z.gte(1900), z.lte(2100));
 // Cosine similarity of normalised embeddings, so never outside -1 to 1.
-const similarity = finite.min(-1).max(1);
+const similarity = z.number().check(z.gte(-1), z.lte(1));
 
 export const matchHit = z.strictObject({
-  id: z.string().min(1),
-  year: z.int().nonnegative(),
-  title: z.string().min(1),
+  id: nonEmpty,
+  year: z.int().check(z.nonnegative()),
+  title: nonEmpty,
   role: z.enum(["product", "use-code", "zone-code", "concrete-code", "test-method", "supply", "installation", "near-miss"]),
   similarity,
   via: z.enum(["text", "use-walk", "zone", "cites"]),
@@ -21,9 +22,9 @@ export const matchHit = z.strictObject({
 });
 
 export const matchResult = z.strictObject({
-  model: z.string().min(1),
-  inputId: z.string().min(1),
-  input: z.string().min(1),
+  model: nonEmpty,
+  inputId: nonEmpty,
+  input: nonEmpty,
   hits: z.array(matchHit),
   outOfCatalogue: z.boolean(),
   bestSimilarity: similarity,
@@ -32,42 +33,42 @@ export const matchResult = z.strictObject({
 
 export const matchFile = z.strictObject({
   sample: matchResult,
-  useScores: z.array(z.strictObject({ id: z.string().min(1), label: z.string().min(1), similarity })),
+  useScores: z.array(z.strictObject({ id: nonEmpty, label: nonEmpty, similarity })),
   probes: z.array(matchResult),
 });
 
-const offset = z.int().nonnegative();
+const offset = z.int().check(z.nonnegative());
 
 export const clauseAnalysis = z.strictObject({
-  product: z.string().min(1),
-  productPhrase: z.string().min(1),
-  cited: z.strictObject({ id: z.string().min(1), year }),
-  gradePhrase: z.strictObject({ text: z.string().min(1), base: grade, orHigher: z.boolean() }),
-  sizeMm: z.tuple([finite.positive(), finite.positive()]),
-  makePhrase: z.string().nullable(),
+  product: nonEmpty,
+  productPhrase: nonEmpty,
+  cited: z.strictObject({ id: nonEmpty, year }),
+  gradePhrase: z.strictObject({ text: nonEmpty, base: grade, orHigher: z.boolean() }),
+  sizeMm: z.tuple([z.number().check(z.positive()), z.number().check(z.positive())]),
+  makePhrase: z.nullable(z.string()),
   site: z.strictObject({
-    city: z.string().min(1),
+    city: nonEmpty,
     zone,
-    z: finite.positive(),
-    use: z.string().min(1),
-    useId: z.string().min(1),
+    z: z.number().check(z.positive()),
+    use: nonEmpty,
+    useId: nonEmpty,
     useScore: similarity,
-    cityMatchedOn: z.string().min(1),
+    cityMatchedOn: nonEmpty,
   }),
   spans: z.array(
     z
       .strictObject({ field: z.enum(["cited", "grade", "size", "make", "product", "insert-point"]), start: offset, end: offset })
-      .refine((s) => s.end >= s.start, "a span must not end before it starts"),
+      .check(z.refine((s) => s.end >= s.start, "a span must not end before it starts")),
   ),
 });
 
 export const alliedRow = z.strictObject({
   group: z.enum(["test-method", "supply", "use-code", "installation"]),
-  id: z.string().min(1),
-  title: z.string().min(1),
-  shortTitle: z.string().min(1),
-  citedYear: year.nullable(),
-  latestYear: year.nullable(),
+  id: nonEmpty,
+  title: nonEmpty,
+  shortTitle: nonEmpty,
+  citedYear: z.nullable(year),
+  latestYear: z.nullable(year),
   newer: z.boolean(),
   edge: z.enum(["cites", "cited-by", "both"]),
   source: sourceRef,
@@ -75,12 +76,12 @@ export const alliedRow = z.strictObject({
 
 export const alliedFile = z.array(alliedRow);
 
-const count = z.int().nonnegative();
+const count = z.int().check(z.nonnegative());
 
 export const storyStats = z.strictObject({
-  city: z.string().min(1),
+  city: nonEmpty,
   zone,
-  z: finite.positive(),
+  z: z.number().check(z.positive()),
   citedEdition: year,
   currentEdition: year,
   amendmentCount: count,
@@ -103,12 +104,12 @@ export const storyStats = z.strictObject({
   gapsAfter: count,
   alliedRows: count,
   newerEditions: count,
-  qcoName: z.string().min(1),
-  qcoSo: z.string().min(1),
+  qcoName: nonEmpty,
+  qcoSo: nonEmpty,
   qcoYear: year,
   tableValuesTested: count,
   standardsInCatalogue: count,
-  siteUse: z.string().min(1),
+  siteUse: nonEmpty,
   siteUseScore: similarity,
   productSimilarity: similarity,
 });
