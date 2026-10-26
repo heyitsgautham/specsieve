@@ -9,6 +9,7 @@ CI runs the same steps on every push, plus `pnpm audit`, a gitleaks secret scan 
 | Parser cases | `engine/test/parse.test.ts` | Open-ended and named grades, Part numbers, the make phrase, Hindi and old English city names |
 | Solver cases | `engine/test/solve.test.ts` | Fe 550D passes on 14.5 exactly, Fe 500S stays "not guaranteed" on the ratio cap and fails overstrength at 650, one gap closes per fix, the final clause does not depend on fix order |
 | Data schemas | `engine/test/schemas.test.ts` | Every typed file parses, and a misspelt key, an unknown grade or zone, an `http` source, a bad date or a malformed standard id fails with the file and the field |
+| Derived schemas | `engine/test/derived-schemas.test.ts` | The four derived files parse unchanged, and a missing story number, an unknown key, a similarity above 1, a backwards span or an allied row outside the four groups fails |
 | Story numbers | `engine/test/story.test.ts` | The hero numbers in `stats.json`, and that `stats.json` matches a fresh derive within a float tolerance |
 | Match file | `engine/test/match.test.ts` | IS 1786 ranks as the product with the citation stripped from the query, the Hindi site reads as a school, unrelated inputs land in "not in our catalogue" |
 | Rule checks and fixes | `engine/test/checks.test.ts`, `fixes.test.ts` | Every IS 13920 check for every admitted grade, `chooseGrade`, how fixes are built for other clauses, and how applied fixes merge into tracked changes |
