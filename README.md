@@ -77,6 +77,7 @@ The build fetches the four Google fonts in `web/app/layout.tsx`, so it needs net
 `GET /api/health` answers `{"status":"ok","standards":17}` while the server is up, and the [API](#api) section lists every route.
 The server logs one JSON line per API request to stdout through pino, with a request id, the route, the status and the duration in milliseconds.
 Every API response carries that id in `x-request-id`, and a caller's own `x-request-id` is kept when it is 8 to 128 safe characters.
+Every response carries `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, a strict referrer policy and a permissions policy that turns off camera, microphone, location and payment, from `web/lib/security-headers.ts`, and no `X-Powered-By` banner.
 An error thrown while a page renders reaches `web/instrumentation.ts`, which logs it at error with its stack, the route and the digest Next shows in the browser.
 
 ### With Docker
