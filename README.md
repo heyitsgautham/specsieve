@@ -193,7 +193,7 @@ Every direct dependency is pinned to an exact version.
 |---|---|---|
 | `package.json` | none, it is the workspace root | ESLint, Prettier, Vitest with V8 coverage, Playwright for the recorder |
 | `engine/package.json` | `zod`, for the schemas the data files load through | `@huggingface/transformers` for build-time embeddings, `tsx`, TypeScript, ESLint, Vitest |
-| `web/package.json` | `next`, `react`, `react-dom`, `three` for the 3D film scene, `radix-ui`, `lucide-react`, `clsx`, `class-variance-authority` and `tailwind-merge` for the UI, `zod` for request schemas, `pino` for logs, `@prometheus-io/client` for metrics, and the engine | Tailwind CSS, TypeScript, ESLint with `eslint-config-next`, Vitest |
+| `web/package.json` | `next`, `react`, `react-dom`, `three` for the 3D film scene, `radix-ui`, `clsx`, `class-variance-authority` and `tailwind-merge` for the UI, `zod` for request schemas, `pino` for logs, `@prometheus-io/client` for metrics, and the engine | Tailwind CSS, TypeScript, ESLint with `eslint-config-next`, Vitest |
 
 Dependabot proposes updates weekly, and CI runs `pnpm audit --audit-level=high` on every push.
 

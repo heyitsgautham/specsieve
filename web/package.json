@@ -16,7 +16,6 @@
     "@specsieve/engine": "workspace:*",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
-    "lucide-react": "0.560.0",
     "next": "16.4.2",
     "pino": "10.4.0",
     "radix-ui": "1.8.1",
