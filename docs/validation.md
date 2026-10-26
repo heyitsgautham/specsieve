@@ -1,7 +1,8 @@
 # Validation
 
 Run everything with `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:coverage && pnpm build`.
-CI runs the same steps on every push, plus `pnpm audit`, a gitleaks secret scan and a Docker image build.
+CI runs the same steps on every push, plus `pnpm audit`, a gitleaks secret scan, and a Docker image build that answers a smoke test of `/api/check` and `/api/metrics`.
+`pnpm check:fresh` runs install, tests, derive and build in a fresh clone.
 
 | Check | Where | What it proves |
 |---|---|---|
@@ -20,6 +21,13 @@ CI runs the same steps on every push, plus `pnpm audit`, a gitleaks secret scan 
 | Health route | `web/test/health.test.ts` | `GET /api/health` answers 200 with the catalogue size and a request id |
 | Server logging | `web/test/log.test.ts`, `http.test.ts` | One JSON line per request with level, status and duration, 4xx at warn and 5xx at error, a thrown handler answers a JSON 500 that leaks no message, and a caller's request id is kept only when it is safe |
 | Grade strip | `web/test/grade-strip.test.tsx` | Eight columns before the fix pass, the Fe 700 worst case, and Fe 500D as the one grade left after it |
+| Read stage | `web/test/read-stage.test.tsx` | The parsed fields, the site chips with the Hindi city name, the nine-row edition timeline and the ranked standards, each hidden until its state reveals it |
+| Fix stage | `web/test/fix-stage.test.tsx` | Six open gaps with Apply buttons, ticks and Reject once fixes apply, tracked deletions and insertions with their citation chips, the counters and the QCO card |
+| Allied and export | `web/test/allied-export.test.tsx` | Nine allied rows in four groups with two newer editions in amber, the exported clause before and after every fix, and the closing scenes |
+| Film numbers | `web/test/film-summary.test.ts` | Each film scene reports a story number only from the second its view shows it |
+| Scene 01 parts | `web/test/world-cutaway.test.tsx` | The frame drawing in, ties kept out of the joint, the red bar, and the specimen necking as it is pulled |
+| Security headers | `web/test/security-headers.test.ts` | nosniff, frame denial, referrer and permissions policies on every path, no powered-by banner |
+| Private names guard | `scripts/private-names.test.ts` | Which env values count as private, whole-word matching for short terms in Latin and Devanagari, and regex characters treated as text |
 
 ## Matching, measured
 
