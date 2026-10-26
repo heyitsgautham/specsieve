@@ -19,6 +19,8 @@ It reads the names to keep out from `web/.env.local`, so copy [.env.example](.en
 | Embeddings, the CLI, writing derived files | `engine/src/node` |
 | A standard, a table value, an order | `data/`, with its source and a checked-on date in [docs/sources.md](docs/sources.md) |
 | Anything on screen | `web/components`, reading numbers only through `web/lib/engine.ts` |
+| An API route | `web/app/api/<name>/route.ts`, wrapped in `route()` from `web/lib/server/http.ts` so it logs, counts and answers errors as JSON, with any request schema in zod under `web/lib/server` |
+| A new data file | `data/`, plus a strict schema in `engine/src/core/schemas.ts` that `data.ts` parses it through |
 
 Never edit `data/derived/*.json` by hand.
 Change the engine or the data, then run `pnpm engine derive`, or `pnpm engine build` when the change touches matching.
@@ -37,7 +39,8 @@ pnpm build
 ```
 
 `pnpm format` fixes formatting.
-A change to behavior lands with the test that proves it, in `engine/test` or `web/test`.
+`pnpm check:fresh` runs install, tests, derive and build in a fresh clone, for a change to the setup itself.
+A change to behavior lands with the test that proves it, in `engine/test`, `web/test` or beside a script in `scripts/`.
 Coverage fails under 90 % of lines, functions and statements, or 75 % of branches.
 
 ## Commits
