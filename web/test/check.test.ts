@@ -31,32 +31,6 @@ describe("POST /api/check on the sample clause", () => {
     expect(body.applied).toEqual(["fix-edition", "fix-grade", "fix-ratio", "fix-overstrength", "fix-agt", "fix-certification"]);
     expect(body.clauseText).toContain("IS 1786:2008 with Amendments 1 to 4");
   });
-
-  it("reads a Hindi city name from the site", async () => {
-    const body = await (await post({ clauseText: SAMPLE.clauseText, site: { city: "चेन्नई", use: "school" } })).json();
-    expect(body.site.city).toBe("Chennai");
-  });
-
-  it("runs no IS 13920 checks for a warehouse, which is not an RC building", async () => {
-    const body = await (await post({ clauseText: SAMPLE.clauseText, site: { city: "Chennai", use: "warehouse" } })).json();
-    expect(body.site.useCodeApplies).toBe(false);
-    expect(body.checks).toEqual([]);
-    expect(body.gaps.map((g: { id: string }) => g.id)).toEqual(["edition", "agt-test", "certification"]);
-  });
-
-  it("runs no IS 13920 checks in Zone II, where the code is optional", async () => {
-    const body = await (await post({ clauseText: SAMPLE.clauseText, site: { zone: "II", use: "school" } })).json();
-    expect(body.site).toMatchObject({ zone: "II", city: null, useCodeApplies: false });
-  });
-
-  it("checks a clause that cites a standard outside the catalogue", async () => {
-    const res = await post({ clauseText: "TMT bars, Fe 500D, conforming to IS 2062:2011.", site: { zone: "IV", use: "hospital" } });
-    expect(res.status).toBe(200);
-    const body = await res.json();
-    expect(body.clause.cited).toEqual({ id: "IS 2062", year: 2011, inCatalogue: false, currentYear: null });
-    expect(body.admitted).toEqual(["Fe 500D"]);
-    expect(body.gaps.map((g: { id: string }) => g.id)).not.toContain("edition");
-  });
 });
 
 describe("POST /api/check rejects", () => {

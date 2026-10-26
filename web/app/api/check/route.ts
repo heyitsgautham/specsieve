@@ -1,6 +1,8 @@
 // POST /api/check: reads a tender clause the way a supplier will and answers with the grades it
-// admits, the worst case, the open gaps and the fixes that close them. See web/lib/server/check.ts.
-import { MAX_BODY_BYTES, checkClause, checkRequest, issuesOf } from "@/lib/server/check";
+// admits, the worst case, the open gaps and the fixes that close them, through checkClause in
+// engine/src/core/check.ts.
+import { checkClause } from "@specsieve/engine/core";
+import { MAX_BODY_BYTES, checkRequest, issuesOf } from "@/lib/server/check";
 import { route } from "@/lib/server/http";
 
 export const dynamic = "force-dynamic";

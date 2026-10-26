@@ -5,3 +5,4 @@ export * from "./checks";
 export * from "./fixes";
 export * from "./solve";
 export * from "./allied";
+export * from "./check";
