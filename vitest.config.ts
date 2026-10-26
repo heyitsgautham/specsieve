@@ -4,7 +4,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    projects: ["engine", "web"],
+    projects: ["engine", "web", { test: { name: "scripts", include: ["scripts/**/*.test.ts"] } }],
     coverage: {
       provider: "v8",
       include: ["engine/src/core/**/*.ts", "web/lib/**/*.ts", "web/app/api/**/*.ts", "web/components/film/summary.ts", "web/instrumentation.ts"],

@@ -3,5 +3,5 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["src", "test", "../data/**/*.json", "../scripts/fetch-model.ts"]
+  "include": ["src", "test", "../data/**/*.json", "../scripts/fetch-model.ts", "../scripts/private-names-lib.ts", "../scripts/private-names.test.ts"]
 }
