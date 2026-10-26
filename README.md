@@ -39,6 +39,19 @@ pnpm install --frozen-lockfile
 The install pulls `onnxruntime-node` for the engine's embedding step.
 Set `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` to skip its CUDA download, as CI does.
 
+### Fresh clone
+
+`pnpm check:fresh` clones HEAD into a temporary folder and runs install, `pnpm test`, `pnpm engine derive` and `pnpm build` there, so nothing from a working copy helps it pass.
+It fails if `pnpm engine derive` changes any committed file in `data/derived`.
+Pass a git URL, as in `scripts/fresh-clone-check.sh https://github.com/heyitsgautham/specsieve.git`, to check the published repository instead.
+
+| Command | Network |
+|---|---|
+| `pnpm install --frozen-lockfile` | The npm registry |
+| `pnpm test`, `pnpm engine derive` | None, they read the committed `data/derived/*.json` |
+| `pnpm dev`, `pnpm build` | Google Fonts, for the four fonts `next/font` loads in `web/app/layout.tsx` |
+| `pnpm engine build`, `pnpm engine match` | Hugging Face, once, for the 118 MB embedding model cached in `data/local/` |
+
 ## Run
 
 ```sh

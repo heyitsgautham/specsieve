@@ -18,7 +18,8 @@
     "record": "node recording/record.mjs",
     "test:coverage": "vitest run --coverage",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check:fresh": "scripts/fresh-clone-check.sh"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
