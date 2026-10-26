@@ -30,7 +30,8 @@ jobs:
         run: pnpm format:check
       - name: Typecheck
         run: pnpm typecheck
-      - name: Test with coverage (vitest)
+      - name: Test
+        # vitest with V8 coverage, failing under the thresholds in vitest.config.ts
         run: pnpm test:coverage
       - name: Build
         run: pnpm build
@@ -66,6 +67,15 @@ jobs:
           done
           docker compose logs
           exit 1
+      - name: Smoke test the API
+        run: |
+          curl -fsS -D headers.txt -o check.json -X POST http://localhost:3108/api/check \
+            -H 'content-type: application/json' \
+            -d '{"clauseText":"TMT bars Fe 500 grade or higher, conforming to IS 1786:1985, of approved make.","site":{"city":"Chennai","use":"school"}}'
+          node -e 'const r = require("./check.json"); if (r.admitted.length !== 8 || r.worstCase.grade !== "Fe 700") { console.error(r); process.exit(1); }'
+          grep -i '^x-content-type-options: nosniff' headers.txt
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:3108/api/check -H 'content-type: application/json' -d '{}')" = 400
+          curl -fsS http://localhost:3108/api/metrics | grep 'http_requests_total{route="check",method="POST",status="200"} 1'
       - name: Stop it
         if: always()
         run: docker compose down
