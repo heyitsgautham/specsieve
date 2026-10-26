@@ -1,6 +1,8 @@
 # Data dictionary
 
 All types live in `engine/src/types.ts`.
+`engine/src/core/data.ts` parses every typed file through a zod schema in `engine/src/core/schemas.ts` when it loads.
+A misspelt key, a missing source, an unknown grade or zone, or a number typed as text fails with the file and the field, such as `data check failed: is1786-table3.json rows[2].grade`.
 
 | File | Holds | Typed or derived |
 |---|---|---|

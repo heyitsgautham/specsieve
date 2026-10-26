@@ -33,111 +33,61 @@ import {
   type StandardRecord,
   type UseCodeRule,
   type UseLabel,
-  type Zone,
 } from "../types";
-
-const ZONES: readonly Zone[] = ["II", "III", "IV", "V"];
+import { certificationOrder, citiesFile, parseDataFile, rulesFile, sampleInput, standardRecord, table3File, useLabelsFile } from "./schemas";
 
 function fail(what: string): never {
   throw new Error(`data check failed: ${what}`);
 }
 
-function isGrade(g: unknown): g is Grade {
-  return typeof g === "string" && (GRADES as readonly string[]).includes(g);
-}
+const table3 = parseDataFile(table3File, table3Json, "is1786-table3.json");
 
-function isZone(z: unknown): z is Zone {
-  return typeof z === "string" && (ZONES as readonly string[]).includes(z);
-}
+export const TABLE3: readonly GradeRow[] = table3.rows;
+if (TABLE3.map((r) => r.grade).join() !== GRADES.join()) fail("Table 3 must hold one row per grade, in the order GRADES lists them");
 
-const num = (v: unknown, what: string): number => (typeof v === "number" && Number.isFinite(v) ? v : fail(what));
-const numOrNull = (v: unknown, what: string): number | null => (v === null ? null : num(v, what));
-
-export const TABLE3: readonly GradeRow[] = table3Json.rows.map((r) => {
-  if (!isGrade(r.grade)) fail(`unknown grade ${r.grade}`);
-  return {
-    grade: r.grade,
-    proofStressMin: num(r.proofStressMin, `${r.grade} proofStressMin`),
-    proofStressMax: numOrNull(r.proofStressMax, `${r.grade} proofStressMax`),
-    tsYsMin: num(r.tsYsMin, `${r.grade} tsYsMin`),
-    tsMin: numOrNull(r.tsMin, `${r.grade} tsMin`),
-    elongationMin: num(r.elongationMin, `${r.grade} elongationMin`),
-    agtMin: numOrNull(r.agtMin, `${r.grade} agtMin`),
-    agtOnlyIfPurchaserAsks: Boolean(r.agtOnlyIfPurchaserAsks),
-    source: r.source,
-  };
-});
-if (TABLE3.length !== GRADES.length) fail("Table 3 must hold one row per grade");
-
-export const TABLE3_NOTES: readonly string[] = table3Json.notes;
+export const TABLE3_NOTES: readonly string[] = table3.notes;
 
 export function gradeRow(g: Grade): GradeRow {
   return TABLE3.find((r) => r.grade === g) ?? fail(`no Table 3 row for ${g}`);
 }
 
-export const USE_CODE = {
-  standard: rulesJson.standard,
-  scope: {
-    ...rulesJson.scope,
-    mandatoryZones: rulesJson.scope.mandatoryZones.map((z) => (isZone(z) ? z : fail(`zone ${z}`))),
-    optionalZones: rulesJson.scope.optionalZones.map((z) => (isZone(z) ? z : fail(`zone ${z}`))),
-  },
-  rules: rulesJson.rules.map((r): UseCodeRule => ({
-    ...r,
-    id: r.id as UseCodeRule["id"],
-    kind: r.kind as UseCodeRule["kind"],
-    zones: r.zones.map((z) => (isZone(z) ? z : fail(`zone ${z}`))),
-  })),
-};
+const rules = parseDataFile(rulesFile, rulesJson, "is13920-rules.json");
+
+export const USE_CODE = rules;
 
 export function rule(id: UseCodeRule["id"]): UseCodeRule {
   return USE_CODE.rules.find((r) => r.id === id) ?? fail(`no rule ${id}`);
 }
 
-export const CITIES: readonly CityZone[] = citiesJson.rows.map((c) => ({
-  ...c,
-  zone: isZone(c.zone) ? c.zone : fail(`zone for ${c.city}`),
-  z: num(c.z, `z for ${c.city}`),
-}));
+export const CITIES: readonly CityZone[] = parseDataFile(citiesFile, citiesJson, "is1893-cities.json").rows;
 
-export const USE_LABELS: readonly UseLabel[] = useLabelsJson.labels;
+export const USE_LABELS: readonly UseLabel[] = parseDataFile(useLabelsFile, useLabelsJson, "use-labels.json").labels;
 
-export const QCO: CertificationOrder = qcoJson;
+export const QCO: CertificationOrder = parseDataFile(certificationOrder, qcoJson, "steel-qco-2024.json");
 
-export const SAMPLE: SampleInput = {
-  ...sampleJson,
-  id: sampleJson.id === "clause-4-2" ? "clause-4-2" : fail("sample id"),
-  siteLang: sampleJson.siteLang === "hi" ? "hi" : "en",
-  isSample: true,
+export const SAMPLE: SampleInput = parseDataFile(sampleInput, sampleJson, "clause-4-2.json");
+
+const STANDARD_FILES: Record<string, unknown> = {
+  "is-1786.json": s1786,
+  "is-13920.json": s13920,
+  "is-1893-part-1.json": s1893p1,
+  "is-1893-part-3.json": s1893p3,
+  "is-456.json": s456,
+  "is-1608-part-1.json": s1608,
+  "is-1599.json": s1599,
+  "is-228.json": s228,
+  "is-1387.json": s1387,
+  "is-2770-part-1.json": s2770,
+  "is-9417.json": s9417,
+  "is-2502.json": s2502,
+  "is-13620.json": s13620,
+  "is-16172.json": s16172,
+  "is-16651.json": s16651,
+  "is-19068.json": s19068,
+  "is-383.json": s383,
 };
 
-function std(s: unknown): StandardRecord {
-  const r = s as StandardRecord;
-  if (!/^(IS|SP) \d+/.test(r.id)) fail(`standard id ${r.id}`);
-  if (r.status !== "current" && r.status !== "withdrawn") fail(`status of ${r.id}`);
-  if (!r.source?.url || !r.source?.checkedOn) fail(`source of ${r.id}`);
-  return r;
-}
-
-export const CATALOGUE: readonly StandardRecord[] = [
-  s1786,
-  s13920,
-  s1893p1,
-  s1893p3,
-  s456,
-  s1608,
-  s1599,
-  s228,
-  s1387,
-  s2770,
-  s9417,
-  s2502,
-  s13620,
-  s16172,
-  s16651,
-  s19068,
-  s383,
-].map(std);
+export const CATALOGUE: readonly StandardRecord[] = Object.entries(STANDARD_FILES).map(([file, json]) => parseDataFile(standardRecord, json, file));
 
 export function standard(id: string): StandardRecord {
   return CATALOGUE.find((s) => s.id === id) ?? fail(`no catalogue record for ${id}`);
