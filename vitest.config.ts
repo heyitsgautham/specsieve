@@ -7,7 +7,7 @@ export default defineConfig({
     projects: ["engine", "web"],
     coverage: {
       provider: "v8",
-      include: ["engine/src/core/**/*.ts", "web/lib/**/*.ts", "web/app/api/**/*.ts"],
+      include: ["engine/src/core/**/*.ts", "web/lib/**/*.ts", "web/app/api/**/*.ts", "web/components/film/summary.ts", "web/instrumentation.ts"],
       // The frame loop and React hooks in clock.ts need a browser, and the recorder exercises
       // them there. Its pure easing helpers have tests in web/test/clock.test.ts.
       exclude: ["web/lib/clock.ts"],

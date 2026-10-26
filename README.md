@@ -125,7 +125,7 @@ pnpm test              # every vitest suite, engine and web, from the root
 pnpm test:coverage     # the same with V8 coverage and its thresholds
 ```
 
-Coverage covers `engine/src/core`, `web/lib` and the API routes, and fails under 90 % of lines, functions and statements or 75 % of branches.
+Coverage covers `engine/src/core`, `web/lib`, the API routes, the instrumentation hook and the film's story numbers, and fails under 90 % of lines, functions and statements or 75 % of branches.
 [docs/validation.md](docs/validation.md) lists what each suite proves.
 
 The checks CI runs on every push and pull request are these.
