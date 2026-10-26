@@ -47,5 +47,8 @@ Keep each commit to one change that builds and passes on its own.
 
 ## Dependencies
 
-Dependabot opens weekly pull requests for npm packages and GitHub Actions.
+Every direct dependency in the three `package.json` files is pinned to the exact version `pnpm-lock.yaml` resolves, and `.npmrc` sets `save-exact=true` so `pnpm add` pins new ones the same way.
+Add a runtime dependency to the package that imports it, `engine/` or `web/`, never to the root.
+Dependabot opens weekly pull requests for npm packages and GitHub Actions, grouping minor and patch updates.
+It holds `@types/node` at the Node major that CI and the Docker image run.
 CI fails on any high or critical advisory from `pnpm audit`.

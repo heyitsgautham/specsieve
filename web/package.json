@@ -14,29 +14,29 @@
   "dependencies": {
     "@prometheus-io/client": "0.16.1",
     "@specsieve/engine": "workspace:*",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^0.560.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.560.0",
     "next": "16.4.2",
     "pino": "10.4.0",
-    "radix-ui": "^1.8.1",
+    "radix-ui": "1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwind-merge": "^3.4.0",
+    "tailwind-merge": "3.7.0",
     "three": "0.186.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.1",
+    "@eslint/eslintrc": "3.3.7",
     "@tailwindcss/postcss": "4.3.3",
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
+    "@types/node": "24.19.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "@types/three": "0.186.0",
-    "eslint": "^9.39.0",
+    "eslint": "9.39.5",
     "eslint-config-next": "16.4.2",
     "tailwindcss": "4.3.3",
-    "typescript": "~6.0.0",
-    "vitest": "^5.0.5"
+    "typescript": "6.0.3",
+    "vitest": "5.0.5"
   }
 }
