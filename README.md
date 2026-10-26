@@ -64,6 +64,7 @@ The build fetches the four Google fonts in `web/app/layout.tsx`, so it needs net
 `GET /api/health` answers `{"status":"ok","standards":17}` while the server is up, and the [API](#api) section lists every route.
 The server logs one JSON line per API request to stdout through pino, with a request id, the route, the status and the duration in milliseconds.
 Every API response carries that id in `x-request-id`, and a caller's own `x-request-id` is kept when it is 8 to 128 safe characters.
+An error thrown while a page renders reaches `web/instrumentation.ts`, which logs it at error with its stack, the route and the digest Next shows in the browser.
 
 ### With Docker
 
@@ -162,19 +163,20 @@ Next inlines `NEXT_PUBLIC_` values at build time, so change them before `pnpm bu
 ## Architecture
 
 ```
-engine/        TypeScript package, the single source of every number
-  src/core/    browser-safe parser, site walk, solver, fixes, allied table
-  src/node/    embeddings, story numbers, CLI
-  test/        one test per IS 1786 Table 3 entry, parser, solver, fixes, checks, pinned story numbers
-web/           Next.js app, the workspace and the film mode the demo video records
-  app/api/     the health, check and metrics routes
-  lib/server/  pino logging, Prometheus metrics, the request wrapper every route uses, the check schema
-  lib/         the app's view of the engine, scene directors, brand names
-  test/        lib, the health route, and GradeStrip rendered to static markup
-data/          typed standards, tables, the steel QCO, the sample, and derived JSON
-scripts/       model download and the private-names guard
-recording/     storyboard and the frame-stepped recorder
-docs/          how it works, sources, limits
+engine/               TypeScript package, the single source of every number
+  src/core/           browser-safe parser, site walk, solver, fixes, allied table, zod schemas for data/
+  src/node/           embeddings, story numbers, CLI
+  test/               one test per IS 1786 Table 3 entry, parser, solver, fixes, checks, schemas, story numbers
+web/                  Next.js app, the workspace and the film mode the demo video records
+  app/api/            the health, check and metrics routes
+  lib/                the app's view of the engine, scene directors, brand names
+  lib/server/         pino logging, Prometheus metrics, the request wrapper every route uses, the check schema
+  instrumentation.ts  logs page render errors Next catches outside the API routes
+  test/               lib, every API route, logging, metrics, and components rendered to static markup
+data/                 typed standards, tables, the steel QCO, the sample, and derived JSON
+scripts/              model download and the private-names guard
+recording/            storyboard and the frame-stepped recorder
+docs/                 how it works, sources, limits
 ```
 
 The engine computes, the web app renders.
