@@ -123,3 +123,19 @@ describe("site walk", () => {
     expect(s.gaps.map((g) => g.id)).toEqual(["edition", "agt-test", "certification"]);
   });
 });
+
+describe("a clause citing a standard outside the catalogue", () => {
+  const other = "TMT bars, Fe 500 grade or higher, 8 mm to 25 mm dia, conforming to IS 2062:2011, of approved make.";
+
+  it("solves without an edition gap, since there is no edition history to compare", () => {
+    const s = solve([], { clauseText: other, useCodeApplies: true });
+    expect(s.gaps.map((g) => g.id)).toEqual(["grade", "ratio", "overstrength", "agt-test", "certification"]);
+    expect(s.admitted).toHaveLength(8);
+  });
+
+  it("builds every fix but the edition fix, and applying them all closes every gap", () => {
+    const ids = buildFixes(other).fixes.map((f) => f.id);
+    expect(ids).toEqual(["fix-grade", "fix-ratio", "fix-overstrength", "fix-agt", "fix-certification"]);
+    expect(solve(ids, { clauseText: other, useCodeApplies: true }).gaps).toEqual([]);
+  });
+});

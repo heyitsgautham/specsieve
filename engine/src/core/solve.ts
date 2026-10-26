@@ -3,7 +3,7 @@
 // Pure and synchronous, so the browser runs it live and the story module runs it at build time.
 import type { Check, ClauseRequirements, Gap, Grade, RuleId, SolverState } from "../types";
 import { admittedBy, agtFloor, checkAll } from "./checks";
-import { QCO, gradeRow, rule, standard } from "./data";
+import { QCO, findStandard, gradeRow, rule } from "./data";
 import { agtCite, applyFixes, buildFixes, type Segment } from "./fixes";
 import { parseClause, readRequirements } from "./parse";
 
@@ -51,16 +51,15 @@ export function solve(applied: readonly string[], input: SolveInput): SolveResul
   }
 
   const gaps: Gap[] = [];
-  if (p.cited) {
-    const rec = standard(p.cited.id);
-    if (rec.year !== p.cited.year) {
-      gaps.push({
-        id: "edition",
-        title: "Old edition",
-        detail: `Cites ${rec.id}:${p.cited.year}. BIS replaced it in ${rec.year}, and ${rec.amendmentCount} amendments followed.`,
-        cite: rec.source,
-      });
-    }
+  // A standard outside the catalogue has no edition history to compare, so it opens no edition gap.
+  const rec = p.cited ? findStandard(p.cited.id) : undefined;
+  if (p.cited && rec && rec.year !== p.cited.year) {
+    gaps.push({
+      id: "edition",
+      title: "Old edition",
+      detail: `Cites ${rec.id}:${p.cited.year}. BIS replaced it in ${rec.year}, and ${rec.amendmentCount} amendments followed.`,
+      cite: rec.source,
+    });
   }
   if (req && input.useCodeApplies) {
     const below = admitted.filter((g) => checks.some((c) => c.grade === g && c.ruleId === "elongation-min" && c.status === "fails"));

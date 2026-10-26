@@ -1,6 +1,6 @@
 // The boundary checks on the typed data files, and the lookups that fail loudly on a bad id.
 import { describe, expect, it } from "vitest";
-import { CATALOGUE, CITIES, QCO, SAMPLE, TABLE3, USE_CODE, USE_LABELS, gradeRow, rule, standard } from "../src/core";
+import { CATALOGUE, CITIES, QCO, SAMPLE, TABLE3, USE_CODE, USE_LABELS, findStandard, gradeRow, rule, standard } from "../src/core";
 import { GRADES, type Grade, type RuleId } from "../src/types";
 
 describe("Table 3", () => {
@@ -51,6 +51,11 @@ describe("catalogue", () => {
 
   it("throws on a standard it does not hold", () => {
     expect(() => standard("IS 99999")).toThrow("data check failed: no catalogue record for IS 99999");
+  });
+
+  it("answers undefined from findStandard for a standard it does not hold", () => {
+    expect(findStandard("IS 2062")).toBeUndefined();
+    expect(findStandard("IS 1786")?.year).toBe(2008);
   });
 });
 

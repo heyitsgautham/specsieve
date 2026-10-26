@@ -2,7 +2,7 @@
 // and applies any subset of them as tracked changes over the original text.
 import type { Fix, Grade, SourceRef } from "../types";
 import { admittedBy, agtFloor, chooseGrade } from "./checks";
-import { QCO, gradeRow, rule, standard } from "./data";
+import { QCO, findStandard, gradeRow, rule, standard } from "./data";
 import { parseClause, span } from "./parse";
 
 export const FIX_ORDER = ["fix-edition", "fix-grade", "fix-ratio", "fix-overstrength", "fix-agt", "fix-certification"] as const;
@@ -26,8 +26,8 @@ export function buildFixes(clauseText: string): FixPlan {
   const fixes: Fix[] = [];
   const insertAt = span(p.spans, "insert-point");
 
-  if (p.cited) {
-    const rec = standard(p.cited.id);
+  const rec = p.cited ? findStandard(p.cited.id) : undefined;
+  if (p.cited && rec) {
     const s = span(p.spans, "cited");
     if (s && rec.year !== p.cited.year) {
       const n = rec.amendmentCount;

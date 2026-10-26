@@ -89,6 +89,11 @@ const STANDARD_FILES: Record<string, unknown> = {
 
 export const CATALOGUE: readonly StandardRecord[] = Object.entries(STANDARD_FILES).map(([file, json]) => parseDataFile(standardRecord, json, file));
 
+/** The catalogue record for an id, or undefined for a standard the catalogue does not hold. */
+export function findStandard(id: string): StandardRecord | undefined {
+  return CATALOGUE.find((s) => s.id === id);
+}
+
 export function standard(id: string): StandardRecord {
   return CATALOGUE.find((s) => s.id === id) ?? fail(`no catalogue record for ${id}`);
 }
